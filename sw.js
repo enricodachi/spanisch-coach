@@ -1,5 +1,5 @@
 // Offline-Cache für die gehostete Variante. Netz zuerst, damit Updates sofort ankommen.
-const CACHE = "spanisch-coach-4";
+const CACHE = "spanisch-coach-5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
 self.addEventListener("fetch", e => {
