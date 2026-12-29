@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spanisch-Coach</title>
+<meta name="claude:search" content="Mobile Spanisch-Lern-App auf Deutsch, ähnlich wie Duolingo: aktiv antworten, Mini-Dialoge, Satzstarter, Zeitformen-Lückentexte und Karteikarten mit Spaced Repetition. Mit Audio, Rumänisch-Eselsbrücken und Fortschrittsbericht zum Kopieren.">
+<meta name="theme-color" content="#c2410c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Español">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#faf6f0;--card:#fff;--text:#231c17;--mut:#73665c;--line:#e8ddd0;--acc:#c2410c;--acc-t:#fff;--soft:#fdeadd;--ok:#15803d;--okbg:#dcf5e4;--bad:#b91c1c;--badbg:#fde2e2;--warn:#a16207}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15110f;--card:#211b17;--text:#f5ede6;--mut:#b3a398;--line:#3a302a;--acc:#fb7a3c;--acc-t:#1c0d04;--soft:#3b2316;--ok:#6ee79a;--okbg:#12351f;--bad:#fca5a5;--badbg:#421b1b;--warn:#facc15}}
+:root[data-theme=dark]{--bg:#15110f;--card:#211b17;--text:#f5ede6;--mut:#b3a398;--line:#3a302a;--acc:#fb7a3c;--acc-t:#1c0d04;--soft:#3b2316;--ok:#6ee79a;--okbg:#12351f;--bad:#fca5a5;--badbg:#421b1b;--warn:#facc15}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px calc(92px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 8px;display:flex;gap:8px;align-items:center}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap}
+h2{font-size:21px;margin:14px 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:48px;padding:10px 14px;cursor:pointer}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-t);font-weight:700}
+.big{width:100%;min-height:60px;font-size:18px;margin-top:10px}
+.sm{min-height:44px;padding:6px 12px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0}
+.mut{color:var(--mut);font-size:14px}
+.es{font-size:21px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.grid4 button{padding:8px 2px;font-size:14px}
+.grid4 small{display:block;color:var(--mut);font-size:11px}
+.list button{width:100%;text-align:left;margin:5px 0}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:16px;padding:4px;margin:8px 0}
+.seg button{flex:1;border:0;background:transparent;min-height:42px;padding:4px;font-size:14px}
+.seg button.on{background:var(--card);font-weight:700}
+input,textarea{font:inherit;font-size:18px;width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{min-height:44px;padding:8px 12px}
+.drop{min-height:60px;border:2px dashed var(--line);border-radius:14px;padding:6px}
+.ro{background:var(--soft);border-radius:12px;padding:9px 12px;margin-top:8px;font-size:14px}
+.fb{border-radius:14px;padding:12px;margin-top:10px}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}.fb.info{background:var(--soft)}
+.tag{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center;padding:10px 4px}
+.stats b{display:block;font-size:24px}
+.bubble{max-width:88%;padding:10px 14px;border-radius:18px;margin:8px 0;background:var(--card);border:1px solid var(--line)}
+.bubble.me{margin-left:auto;background:var(--soft)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:transparent;border-radius:0;min-height:62px;font-size:11px;padding:4px 0;color:var(--mut)}
+nav button span{display:block;font-size:22px;line-height:1.2}
+nav button.on{color:var(--acc);font-weight:700}
+#toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background-image:radial-gradient(1200px 360px at 50% -80px,var(--soft),transparent)}
+header{background:transparent;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header img{width:34px;height:34px;border-radius:9px}
+.card,.stats div{box-shadow:0 2px 10px rgba(80,35,10,.07)}
+button{box-shadow:0 2px 0 var(--line);transition:transform .08s}
+.seg button,nav button,.node{box-shadow:none}
+.pri{box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.pri:active,.cta:active{transform:translateY(3px);box-shadow:none}
+.hero{background:linear-gradient(140deg,#fb923c,#c2410c 55%,#9f1239);color:#fff;border-radius:26px;padding:18px;margin:4px 0 12px}
+.hero h2{margin:0;font-size:25px}.hero p{margin:4px 0 0;opacity:.92}
+.ring{width:92px;height:92px;border-radius:50%;background:conic-gradient(#fff var(--p),rgba(255,255,255,.25) 0);display:grid;place-items:center}
+.ring span{width:74px;height:74px;border-radius:50%;background:#b0390f;display:grid;place-content:center;text-align:center;font-size:12px}
+.ring b{font-size:23px;line-height:1}
+.week{display:flex;justify-content:space-between;margin-top:14px}
+.week i{font-style:normal;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;position:relative;margin-bottom:16px}
+.week i.ok{background:#fff}.week i.now{outline:2px solid #fff;outline-offset:2px}
+.week small{position:absolute;top:41px;font-size:11px}
+.cta{background:#fff;color:#9a3412;border:0;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tip{display:block;width:100%;text-align:left;margin-top:8px}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0 10px}
+.node{background:none;border:0;padding:0;transform:translateX(var(--x));display:flex;flex-direction:column;align-items:center;width:150px}
+.node:active{transform:translateX(var(--x)) scale(.94)}
+.node span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:32px;background:radial-gradient(circle,var(--card) 58%,transparent 60%),conic-gradient(var(--acc) var(--p),var(--line) 0);filter:drop-shadow(0 4px 0 var(--line))}
+.node.full span{background:radial-gradient(circle,var(--okbg) 58%,transparent 60%),conic-gradient(var(--ok) 360deg,var(--line) 0)}
+.node em{font-style:normal;font-weight:700;font-size:13px;margin-top:6px;text-align:center}
+.node small{display:block;font-weight:400;color:var(--mut)}
+.slide{animation:in .25s ease-out}.fb{animation:pop .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.conf{position:fixed;top:-12px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall 1.9s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+a{color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="icon-192.png" alt="" onerror="this.remove()"><h1>Spanisch-Coach</h1>
+<button class="sm" id="rateBtn" aria-label="Sprechtempo umschalten"></button>
+<button class="sm" id="themeBtn" aria-label="Hell oder dunkel">🌓</button>
+</header>
+<main id="view"></main>
+</div>
+<nav id="nav">
+<button data-tab="home"><span>🏠</span>Heute</button>
+<button data-tab="lab"><span>💬</span>Antworten</button>
+<button data-tab="cards"><span>🃏</span>Vokabeln</button>
+<button data-tab="verbs"><span>⏳</span>Zeiten</button>
+<button data-tab="coach"><span>📋</span>Coach</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= INHALTE =================
+   IDs nie ändern – daran hängt der Lernfortschritt. Neue Einträge einfach anhängen. */
+
+// [id, Deck, Spanisch, Deutsch, Beispiel ES, Beispiel DE, Rumänisch-Hinweis, falscher Freund?]
+const CARDS = [
+["f1","Familie","la madre","die Mutter","Mi madre cocina muy bien.","Meine Mutter kocht sehr gut.","RO mamă – beides von Latein mater/mamma."],
+["f2","Familie","el padre","der Vater","Mi padre trabaja mucho.","Mein Vater arbeitet viel.","Verwandt mit RO părinte (Elternteil). Plural los padres = die Eltern (RO părinții)."],
+["f3","Familie","el hermano / la hermana","der Bruder / die Schwester","¿Tienes hermanos?","Hast du Geschwister?","Anders als RO frate/soră – neu lernen."],
+["f4","Familie","el hijo / la hija","der Sohn / die Tochter","Tienen dos hijos.","Sie haben zwei Kinder.","RO fiu / fiică – spanisches h war früher ein f."],
+["f5","Familie","los abuelos","die Großeltern","Mis abuelos viven en un pueblo.","Meine Großeltern wohnen in einem Dorf.","Anders als RO bunici."],
+["f6","Familie","el primo / la prima","der Cousin / die Cousine","Mi prima vive en Madrid.","Meine Cousine wohnt in Madrid.","RO văr / verișoară. Achtung: RO prim heißt »erster«.",1],
+["e1","Essen","el pan","das Brot","¿Me pasas el pan?","Gibst du mir das Brot?","RO pâine."],
+["e2","Essen","el agua","das Wasser","Un vaso de agua, por favor.","Ein Glas Wasser, bitte.","RO apă (Latein aqua)."],
+["e3","Essen","la leche","die Milch","Café con leche, por favor.","Milchkaffee, bitte.","RO lapte – lat. ct wird spanisch ch, rumänisch pt (noche/noapte, leche/lapte)."],
+["e4","Essen","el queso","der Käse","Me encanta el queso.","Ich liebe Käse.","RO caș."],
+["e5","Essen","la cena","das Abendessen","La cena está lista.","Das Abendessen ist fertig.","RO cină."],
+["e6","Essen","la cuenta","die Rechnung","La cuenta, por favor.","Die Rechnung, bitte.","RO nota de plată; verwandt mit cont (Konto)."],
+["e7","Essen","rico / rica","lecker (auch: reich)","¡Qué rico está!","Wie lecker!","Beim Essen meist »lecker«, nicht RO bogat."],
+["a1","Alltag","la casa","das Haus / Zuhause","Estoy en casa.","Ich bin zu Hause.","RO casă – und en casa ≈ acasă."],
+["a2","Alltag","hoy","heute","Hoy no trabajo.","Heute arbeite ich nicht.","RO azi."],
+["a3","Alltag","ayer","gestern","Ayer salí con amigos.","Gestern war ich mit Freunden weg.","RO ieri."],
+["a4","Alltag","mañana","morgen / der Morgen","Mañana por la mañana.","Morgen früh.","RO mâine; dimineață = por la mañana."],
+["a5","Alltag","la semana","die Woche","Esta semana tengo mucho lío.","Diese Woche habe ich viel um die Ohren.","RO săptămână."],
+["a6","Alltag","el tiempo","die Zeit / das Wetter","¿Qué tiempo hace?","Wie ist das Wetter?","RO timp – genauso doppeldeutig (Zeit und Wetter)."],
+["a7","Alltag","todavía","noch","Todavía no he comido.","Ich habe noch nicht gegessen.","RO încă."],
+["a8","Alltag","ya","schon","Ya está.","Fertig. / Das war's.","RO deja / gata."],
+["a9","Alltag","estar cansado/a","müde sein","Estoy muy cansado.","Ich bin sehr müde.","RO obosit. estar ≈ a sta."],
+["a10","Alltag","tener ganas de","Lust haben auf","Tengo ganas de verte.","Ich freue mich darauf, dich zu sehen.","≈ RO a avea chef de."],
+["v1","Verben","querer (quiero)","wollen / lieben","Quiero un café.","Ich möchte einen Kaffee.","RO a cere (bitten) hat dieselbe Wurzel – heißt aber nicht »wollen« (= a vrea).",1],
+["v2","Verben","llegar","ankommen","Llego en diez minutos.","Ich komme in zehn Minuten an.","ACHTUNG: RO a pleca (weggehen) kommt vom selben lateinischen Wort – llegar ist das Gegenteil!",1],
+["v3","Verben","salir (salgo)","ausgehen / losgehen","Salgo a las ocho.","Ich gehe um acht los.","ACHTUNG: RO a sări = springen. salir = a ieși.",1],
+["v4","Verben","mirar","ansehen","Mira esto.","Schau dir das an.","ACHTUNG: RO a se mira = sich wundern.",1],
+["v5","Verben","llamar","anrufen / rufen","Te llamo luego.","Ich rufe dich später an.","RO a chema (lat. clamare → ll / ch)."],
+["v6","Verben","quedar","sich verabreden","¿Quedamos el sábado?","Treffen wir uns Samstag?","≈ RO a ne vedea / a stabili o întâlnire."],
+["v7","Verben","entender (entiendo)","verstehen","No entiendo.","Ich verstehe nicht.","ACHTUNG: RO a întinde = ausstrecken. entender = a înțelege.",1],
+["v8","Verben","hacer (hago)","machen","¿Qué haces?","Was machst du?","RO a face (wieder f → h)."],
+["v9","Verben","dormir (duermo)","schlafen","He dormido fatal.","Ich habe miserabel geschlafen.","RO a dormi."],
+["v10","Verben","esperar","warten / hoffen","Espera un momento.","Warte einen Moment.","RO a spera = nur hoffen. Warten = a aștepta.",1],
+["x1","Falsche Freunde","estar constipado","erkältet sein","No voy, estoy constipado.","Ich komme nicht, ich bin erkältet.","ACHTUNG: RO constipat = verstopft. Spanisch meint Schnupfen (= răcit).",1],
+["x2","Falsche Freunde","largo","lang","Es un viaje muy largo.","Das ist eine sehr lange Reise.","ACHTUNG: RO larg = weit, breit. lang = lung.",1],
+["x3","Falsche Freunde","la carpeta","die Mappe / der Ordner","Está en la carpeta azul.","Es ist in der blauen Mappe.","ACHTUNG: RO carpetă = Deckchen, Wandteppich.",1],
+["x4","Falsche Freunde","embarazada","schwanger","Mi hermana está embarazada.","Meine Schwester ist schwanger.","Nicht »verlegen« (EN embarrassed). RO însărcinată.",1],
+["x5","Falsche Freunde","el éxito","der Erfolg","¡Mucho éxito!","Viel Erfolg!","Nicht EN exit (= la salida). RO succes.",1],
+["vf1","Verbformen","yo, ser → ?","soy (ich bin)","Soy de Alemania.","Ich bin aus Deutschland.","ser ≈ a fi (Wesen, Herkunft); estar ≈ a sta (Zustand, Ort)."],
+["vf2","Verbformen","yo, tener → ?","tengo (ich habe)","Tengo hambre.","Ich habe Hunger.","ACHTUNG: RO a ține = halten. »haben« = a avea.",1],
+["vf3","Verbformen","yo, ir → ?","voy (ich gehe)","Voy al súper.","Ich gehe zum Supermarkt.","RO merg."],
+["vf4","Verbformen","vosotros, hablar (Presente) → ?","habláis (ihr sprecht)","¿Habláis alemán?","Sprecht ihr Deutsch?","≈ RO voi vorbiți."],
+["vf5","Verbformen","yo, hacer (Indefinido) → ?","hice (ich machte)","Ayer no hice nada.","Gestern habe ich nichts gemacht.","RO »ieri n-am făcut nimic«."],
+["vf6","Verbformen","yo, ir/ser (Indefinido) → ?","fui (ich ging / ich war)","Ayer fui al cine.","Gestern war ich im Kino.","ir und ser haben dieselben Formen: fui, fuiste, fue…"],
+["vf7","Verbformen","yo, tener (Indefinido) → ?","tuve (ich hatte)","Tuve un día horrible.","Ich hatte einen schrecklichen Tag.","Stamm tuv- – wie estuve."],
+["vf8","Verbformen","yo, ver (Perfecto) → ?","he visto (ich habe gesehen)","Ya he visto esa película.","Den Film habe ich schon gesehen.","RO am văzut – visto/văzut."],
+["vf9","Verbformen","yo, hacer (Perfecto) → ?","he hecho (ich habe gemacht)","Hoy he hecho deporte.","Heute habe ich Sport gemacht.","RO am făcut."],
+["vf10","Verbformen","yo, ser (Imperfecto) → ?","era (ich war)","Cuando era pequeño…","Als ich klein war…","RO eram – fast gleich!"]
+];
+
+// Satzstarter [id, Phrase, Bedeutung, Wann benutzen, Beispiel ES, Beispiel DE, Rumänisch]
+const STARTERS = [
+["s1","A ver…","Mal sehen… / Also…","Zeit gewinnen, direkt nach einer Frage.","A ver… creo que el viernes puedo.","Mal sehen… ich glaube, Freitag kann ich.","≈ RO »ia să vedem…«"],
+["s2","Pues…","Tja… / Also…","Der häufigste Einstieg überhaupt.","Pues no lo sé, la verdad.","Tja, das weiß ich ehrlich gesagt nicht.","≈ RO »păi…«"],
+["s3","La verdad es que…","Ehrlich gesagt…","Eine ehrliche Antwort einleiten.","La verdad es que estoy cansado.","Ehrlich gesagt bin ich müde.","≈ RO »adevărul e că…« – fast 1:1!"],
+["s4","Depende de…","Kommt auf … an.","Wenn du dich nicht festlegen willst.","Depende del tiempo.","Kommt aufs Wetter an.","≈ RO »depinde de…«"],
+["s5","Me parece que…","Mir scheint, dass…","Meinung vorsichtig äußern.","Me parece que es buena idea.","Ich finde, das ist eine gute Idee.","≈ RO »mi se pare că…« – identisch!"],
+["s6","Creo que sí / Creo que no.","Ich glaube schon / nicht.","Kurze, sichere Antwort.","¿Viene Ana? – Creo que sí.","Kommt Ana? – Ich glaube schon.","≈ RO »cred că da / cred că nu«"],
+["s7","¿Cómo se dice…?","Wie sagt man…?","Wenn dir ein Wort fehlt.","¿Cómo se dice »Feierabend«?","Wie sagt man »Feierabend«?","≈ RO »cum se spune…?«"],
+["s8","¿Puedes repetir, por favor?","Kannst du das wiederholen?","Wenn du nicht verstanden hast.","Perdona, ¿puedes repetir más despacio?","Sorry, noch mal langsamer?","≈ RO »poți să repeți?«"],
+["s9","Espera, que lo pienso.","Warte, ich überlege.","Stille überbrücken statt verstummen.","Uf, espera, que lo pienso.","Uff, warte, ich überlege.","≈ RO »stai să mă gândesc«"],
+["s10","O sea…","Also, ich meine…","Neu ansetzen oder erklären.","No puedo, o sea, hoy no.","Ich kann nicht, also, heute nicht.","≈ RO »adică…«"],
+["s11","Por un lado… por otro…","Einerseits… andererseits…","Abwägen.","Por un lado quiero ir, por otro estoy cansado.","Einerseits will ich hin, andererseits bin ich müde.","≈ RO »pe de o parte… pe de alta…«"],
+["s12","No estoy seguro/a, pero…","Ich bin nicht sicher, aber…","Antworten, auch wenn du unsicher bist.","No estoy seguro, pero creo que a las nueve.","Nicht sicher, aber ich glaube um neun.","≈ RO »nu sunt sigur, dar…«"],
+["s13","¡Qué va!","Ach was! / Überhaupt nicht!","Locker widersprechen.","¿Estás enfadado? – ¡Qué va!","Bist du sauer? – Ach was!","≈ RO »da' de unde!«"],
+["s14","Lo que pasa es que…","Die Sache ist die…","Ausrede oder Erklärung einleiten.","Lo que pasa es que mañana madrugo.","Die Sache ist, morgen muss ich früh raus.","≈ RO »treaba e că…«"]
+];
+
+// Schnell-Antworten [id, Thema, Frage ES, Frage DE, Aufgabe, Musterantwort, natürlicher, Ablenker-Bausteine]
+const QUICK = [
+["q1","Smalltalk","¿Qué tal el día?","Wie war dein Tag?","Gut, aber ein bisschen anstrengend.","Bien, pero un poco cansado.","Pues bien, aunque ha sido un día un poco largo.","malo muy"],
+["q2","Familie","¿Cómo está tu madre?","Wie geht's deiner Mutter?","Ihr geht es gut, danke.","Está bien, gracias.","Muy bien, gracias. ¿Y la tuya?","es soy"],
+["q3","Essen","¿Quieres un café?","Willst du einen Kaffee?","Ja, gern, mit Milch.","Sí, con leche, por favor.","¡Vale, sí! Con un poco de leche, porfa.","para quiere"],
+["q4","Pläne","¿Qué vas a hacer este fin de semana?","Was machst du am Wochenende?","Ich werde meine Familie besuchen.","Voy a visitar a mi familia.","Pues creo que voy a ver a la familia.","he visitado"],
+["q5","Alltag","¿Has comido ya?","Hast du schon gegessen?","Nein, noch nicht.","No, todavía no.","Qué va, todavía no. ¡Me muero de hambre!","ya nunca"],
+["q6","Vergangenheit","¿Qué hiciste ayer?","Was hast du gestern gemacht?","Ich war zu Hause und habe einen Film gesehen.","Estuve en casa y vi una película.","Nada especial: me quedé en casa viendo una peli.","estaba veo"],
+["q7","Smalltalk","¿De dónde eres?","Woher kommst du?","Ich bin aus Deutschland. Und du?","Soy de Alemania. ¿Y tú?","Pues soy de Alemania, ¿y tú?","estoy están"],
+["q8","Familie","¿Tienes hermanos?","Hast du Geschwister?","Ja, ich habe eine Schwester.","Sí, tengo una hermana.","Sí, una hermana. ¿Y tú?","soy un"],
+["q9","Pläne","¿Quedamos mañana?","Treffen wir uns morgen?","Morgen kann ich nicht, lieber Samstag.","Mañana no puedo, mejor el sábado.","Uf, mañana imposible. ¿Te va bien el sábado?","la peor"],
+["q10","Essen","¿Te gusta la comida?","Schmeckt dir das Essen?","Ja, es ist sehr lecker.","Sí, está muy rica.","¡Está buenísima!","es mucho"],
+["q11","Alltag","¿A qué hora llegas?","Um wie viel Uhr kommst du an?","Ich komme gegen acht an.","Llego sobre las ocho.","Sobre las ocho, más o menos.","salgo en"],
+["q12","Smalltalk","¿Cuánto tiempo llevas aprendiendo español?","Wie lange lernst du schon Spanisch?","Seit ein paar Monaten.","Desde hace unos meses.","Llevo unos meses. Entiendo más de lo que hablo.","por para"],
+["q13","Gefühle","Tienes mala cara. ¿Estás bien?","Du siehst schlecht aus. Alles okay?","Ich bin müde, ich habe schlecht geschlafen.","Estoy cansado, he dormido mal.","Es que he dormido fatal.","soy malo"],
+["q14","Familie","¿Vienes a comer el domingo?","Kommst du Sonntag zum Essen?","Klar! Soll ich etwas mitbringen?","¡Claro! ¿Llevo algo?","¡Por supuesto! ¿Llevo el postre?","traigo nada"],
+["q15","Meinung","¿Qué te parece Madrid?","Wie findest du Madrid?","Ich finde es sehr schön, aber zu heiß.","Me parece muy bonita, pero hace demasiado calor.","Me encanta, pero ¡qué calor!","es está"],
+["q16","Vergangenheit","¿Qué tal las vacaciones?","Wie war der Urlaub?","Super! Wir waren am Meer.","¡Genial! Estuvimos en la playa.","¡De maravilla! Nos pasamos la semana en la playa.","estábamos somos"],
+["q17","Rettung","¿Y tú qué opinas?","Und was meinst du?","Kommt drauf an, ich bin nicht sicher.","Depende, no estoy seguro.","Hombre, depende… no lo tengo claro.","soy del"],
+["q18","Alltag","¿Me ayudas un momento?","Hilfst du mir kurz?","Ja klar, was brauchst du?","Sí, claro, ¿qué necesitas?","¡Claro, dime!","quién necesito"]
+];
+
+// Dialoge: turns = [Partner ES, Partner DE, Aufgabe, Muster, natürlicher, Ablenker]
+const DIALOGS = [
+{id:"d1",t:"👨‍👩‍👧 Sonntagsessen bei der Familie",turns:[
+["¡Hola! ¡Qué alegría verte! ¿Qué tal estás?","Hallo! Schön, dich zu sehen! Wie geht's?","Gut, danke. Und dir?","Muy bien, gracias. ¿Y tú?","¡Genial! ¿Y tú qué tal?","eres mucho"],
+["¿Quieres tomar algo?","Willst du etwas trinken?","Ein Glas Wasser, bitte.","Un vaso de agua, por favor.","Agua, porfa, que hace calor.","una para"],
+["¿Y el trabajo, qué tal?","Und wie läuft die Arbeit?","Gut, aber ich habe viel zu tun.","Bien, pero tengo mucho que hacer.","Bien, aunque estoy hasta arriba.","muy soy"],
+["¿Te sirvo más paella?","Noch etwas Paella?","Nein danke, ich bin satt. Sie war sehr lecker.","No, gracias, estoy lleno. Estaba muy rica.","Uf, no puedo más. ¡Estaba buenísima!","soy es"]]},
+{id:"d2",t:"☕ In der Bar bestellen",turns:[
+["Buenos días, ¿qué os pongo?","Guten Morgen, was darf ich euch bringen?","Zwei Milchkaffee, bitte.","Dos cafés con leche, por favor.","Ponme dos con leche, cuando puedas.","de leches"],
+["¿Algo de comer?","Etwas zu essen?","Was habt ihr?","¿Qué tenéis?","¿Qué tenéis para picar?","tienes cuál"],
+["Tenemos tostadas y tortilla.","Wir haben Toast und Tortilla.","Für mich ein Stück Tortilla.","Para mí, un pincho de tortilla.","Venga, un pinchito de tortilla.","por yo"],
+["¿Todo bien?","Alles gut?","Ja. Die Rechnung, bitte.","Sí. La cuenta, por favor.","Todo muy rico. ¿Me cobras?","el cuento"]]},
+{id:"d3",t:"📅 Sich verabreden",turns:[
+["Oye, ¿qué haces el sábado?","Hey, was machst du Samstag?","Noch nichts. Warum?","Todavía nada. ¿Por qué?","De momento nada. ¿Por?","porque ya"],
+["Vamos a ir al cine. ¿Te apuntas?","Wir gehen ins Kino. Bist du dabei?","Ja, gern! Um wie viel Uhr?","¡Sí, vale! ¿A qué hora?","¡Venga, me apunto! ¿A qué hora?","qué cuándo"],
+["A las nueve, delante del cine.","Um neun vor dem Kino.","Perfekt. Ich komme vielleicht etwas später.","Perfecto. A lo mejor llego un poco tarde.","Guay. Igual llego un pelín tarde.","salgo pronto"],
+["No pasa nada. ¡Hasta el sábado!","Kein Problem. Bis Samstag!","Bis Samstag, ciao!","¡Hasta el sábado, chao!","¡Venga, nos vemos!","en la"]]},
+{id:"d4",t:"📞 Die Tante ruft an",turns:[
+["¡Hola, cariño! ¿Qué tal todo por ahí?","Hallo, Schatz! Wie läuft's bei dir?","Alles gut, ein bisschen Stress.","Todo bien, con un poco de estrés.","Bien, bien, liadillo como siempre.","soy mucha"],
+["¿Ya has terminado los exámenes?","Bist du mit den Prüfungen fertig?","Noch nicht, mir fehlt noch eine.","Todavía no, me queda uno.","Qué va, aún me queda uno.","falto una"],
+["¿Cuándo vienes a vernos?","Wann kommst du uns besuchen?","Ich komme im Sommer, ganz sicher.","Voy a ir en verano, seguro.","En verano voy, ¡prometido!","vengo al"],
+["Bueno, da recuerdos a tus padres.","Na gut, grüß deine Eltern.","Mach ich. Einen Kuss!","Vale, de tu parte. ¡Un beso!","Claro, se los daré. ¡Un besazo!","por una"]]},
+{id:"d5",t:"🤒 Absagen, weil krank",turns:[
+["¿Dónde estás? Te estamos esperando.","Wo bist du? Wir warten auf dich.","Tut mir leid, ich kann nicht kommen.","Lo siento, no puedo ir.","Perdona, al final no voy a poder.","venir puede"],
+["¿Qué te pasa?","Was hast du?","Ich bin erkältet und habe Kopfschmerzen.","Estoy constipado y me duele la cabeza.","Estoy fatal: constipado y con dolor de cabeza.","mi soy"],
+["Vaya… ¿Necesitas algo?","Oh je… Brauchst du etwas?","Nein danke, ich werde schlafen.","No, gracias, voy a dormir.","Nada, gracias. Me voy a la cama.","he dormido"],
+["Venga, que te mejores.","Na dann, gute Besserung.","Danke! Wir sehen uns nächste Woche.","¡Gracias! Nos vemos la semana que viene.","Gracias. ¡La semana que viene quedamos!","el viene próximo"]]},
+{id:"d6",t:"🗺️ Von den Ferien erzählen",turns:[
+["¿Adónde fuiste en verano?","Wohin bist du im Sommer gefahren?","Ich war in Italien bei Freunden.","Fui a Italia a ver a unos amigos.","Estuve en Italia con unos amigos.","iba en"],
+["¿Y qué tal?","Und wie war's?","Sehr gut, das Wetter war toll.","Muy bien, hacía un tiempo estupendo.","¡Genial! Hacía un tiempazo.","era está"],
+["¿Qué hacíais allí?","Was habt ihr dort so gemacht?","Wir haben viel gegessen und sind spazieren gegangen.","Comíamos mucho y dábamos paseos.","Pues comer, comer y pasear.","comimos hacemos"]]}
+];
+
+const TENSES = {
+pres:{n:"Presente",h:"Gegenwart & Gewohnheiten. Endungen -ar: o, as, a, amos, <b>áis</b>, an.",ro:"Wie RO prezent. Signalwörter: siempre, normalmente, cada día."},
+perf:{n:"Pretérito Perfecto",h:"<b>he, has, ha, hemos, habéis, han</b> + -ado/-ido. Für heute, diese Woche, »schon/noch nie«.",ro:"Gebaut wie RO »am mâncat«. ABER: Für gestern nimmt Spanien NICHT diese Form."},
+indef:{n:"Indefinido",h:"Abgeschlossen, zu festem Zeitpunkt: ayer, el año pasado, en 2020.",ro:"Rumänisch sagt hier »am mâncat« (perfect compus) – Spanisch sagt <b>comí</b>. Die größte Falle für dich."},
+impf:{n:"Imperfecto",h:"Hintergrund, Gewohnheit früher, Beschreibung: -aba / -ía. Nur 3 Ausnahmen: era, iba, veía.",ro:"Wie RO imperfect (mâncam, eram). Hier darfst du deinem Gefühl trauen."},
+fut:{n:"Futuro Próximo",h:"<b>voy, vas, va, vamos, vais, van + a</b> + Infinitiv.",ro:"≈ RO »o să mănânc / am să mănânc« = voy a comer."}
+};
+
+// [id, Zeitform, Satz mit ___, Verb (Person), [Lösungen], Deutsch, Erklärung]
+const DRILLS = [
+["t1","pres","Normalmente ___ a las siete.","levantarse (yo)",["me levanto"],"Normalerweise stehe ich um sieben auf.","Reflexiv: me + levanto."],
+["t2","pres","¿Vosotros ___ en Madrid?","vivir (vosotros)",["vivís"],"Wohnt ihr in Madrid?","-ir bei vosotros: -ís."],
+["t3","pres","Mi madre ___ muy bien.","cocinar (ella)",["cocina"],"Meine Mutter kocht sehr gut.","-ar, 3. Person: -a."],
+["t4","pres","No ___ nada, lo siento.","entender (yo)",["entiendo"],"Ich verstehe nichts, sorry.","Stammwechsel e → ie."],
+["t5","pres","¿___ venir mañana?","poder (tú)",["puedes"],"Kannst du morgen kommen?","Stammwechsel o → ue."],
+["t6","perf","Hoy ___ mucho.","trabajar (yo)",["he trabajado"],"Heute habe ich viel gearbeitet.","»Hoy« → Perfecto."],
+["t7","perf","¿Alguna vez ___ en Sevilla?","estar (tú)",["has estado"],"Warst du schon mal in Sevilla?","Lebenserfahrung → Perfecto."],
+["t8","perf","Esta semana no ___ a mis padres.","ver (yo)",["he visto"],"Diese Woche habe ich meine Eltern nicht gesehen.","Unregelmäßiges Partizip: visto."],
+["t9","perf","¿Ya ___ los deberes?","hacer (vosotros)",["habéis hecho"],"Habt ihr die Hausaufgaben schon gemacht?","habéis + hecho."],
+["t10","indef","Ayer ___ con mis amigos.","salir (yo)",["salí"],"Gestern war ich mit Freunden unterwegs.","»Ayer« → Indefinido."],
+["t11","indef","El año pasado ___ a Italia.","ir (nosotros)",["fuimos"],"Letztes Jahr sind wir nach Italien gefahren.","ir: fui, fuiste, fue, fuimos…"],
+["t12","indef","¿Qué ___ el sábado?","hacer (tú)",["hiciste"],"Was hast du Samstag gemacht?","hacer: hice, hiciste, hizo."],
+["t13","indef","Anoche no ___ bien.","dormir (yo)",["dormí"],"Letzte Nacht habe ich nicht gut geschlafen.","»Anoche« = abgeschlossen."],
+["t14","impf","De pequeño ___ al fútbol todos los días.","jugar (yo)",["jugaba"],"Als Kind habe ich täglich Fußball gespielt.","Gewohnheit früher → Imperfecto."],
+["t15","impf","Cuando ___ niño, vivía en un pueblo.","ser (yo)",["era"],"Als ich ein Kind war, lebte ich in einem Dorf.","era – wie RO eram."],
+["t16","impf","La casa ___ muy grande.","ser (ella)",["era"],"Das Haus war sehr groß.","Beschreibung → Imperfecto."],
+["t17","impf","Yo ___ la tele cuando llamaste.","ver (yo)",["veía"],"Ich sah gerade fern, als du anriefst.","Laufende Handlung = Imperfecto, Unterbrechung = Indefinido."],
+["t18","indef","Estaba durmiendo cuando ___ el teléfono.","sonar (él)",["sonó"],"Ich schlief, als das Telefon klingelte.","Das plötzliche Ereignis → Indefinido."],
+["t19","fut","Mañana ___ a mi abuela.","llamar (yo)",["voy a llamar"],"Morgen rufe ich meine Oma an.","voy a + Infinitiv."],
+["t20","fut","¿Qué ___ esta noche?","cenar (vosotros)",["vais a cenar"],"Was esst ihr heute Abend?","vais a + cenar."],
+["t21","fut","Creo que ___.","llover (es)",["va a llover"],"Ich glaube, es wird regnen.","va a + llover."],
+["t22","fut","Este verano ___ más español.","hablar (nosotros)",["vamos a hablar"],"Diesen Sommer werden wir mehr Spanisch sprechen.","vamos a + hablar."]
+];
+
+// Mini-Antworten: [id, Zeitform, Frage, Deutsch, Aufgabe, Muster, natürlicher]
+const MINI = [
+["m1","perf","¿Qué has hecho hoy?","Was hast du heute gemacht?","Sag zwei Dinge, die du heute getan hast.","Hoy he trabajado y he cocinado.","Pues he currado y luego he hecho la cena."],
+["m2","indef","¿Qué cenaste ayer?","Was hast du gestern zu Abend gegessen?","Antworte mit cené…","Ayer cené pasta.","Cené cualquier cosa, un bocata."],
+["m3","impf","¿Cómo eras de pequeño?","Wie warst du als Kind?","Beschreibe dich mit era…","Era muy tímido.","De pequeño era bastante tímido y jugaba mucho solo."],
+["m4","fut","¿Qué planes tienes para el verano?","Was hast du im Sommer vor?","Antworte mit voy a…","Voy a viajar a España.","Seguramente voy a ir unos días a España."],
+["m5","pres","¿Qué haces en tu tiempo libre?","Was machst du in der Freizeit?","Nenne zwei Hobbys.","Hago deporte y veo series.","Pues suelo hacer deporte y engancharme a alguna serie."]
+];
+
+/* ================= A1-ERWEITERUNG ================= */
+CARDS.push(
+["n:hola","Erste Sätze","hola","hallo","¡Hola! ¿Qué tal?","Hallo! Wie geht's?",""],
+["n:adiós","Erste Sätze","adiós","tschüss","Adiós, hasta mañana.","Tschüss, bis morgen.",""],
+["n:buenos días","Erste Sätze","buenos días","guten Morgen","Buenos días a todos.","Guten Morgen zusammen.","RO bună ziua – bun und buenos sind verwandt."],
+["n:buenas tardes","Erste Sätze","buenas tardes","guten Tag / Nachmittag","Buenas tardes, señora.","Guten Tag.",""],
+["n:buenas noches","Erste Sätze","buenas noches","guten Abend / gute Nacht","Buenas noches, que descanses.","Gute Nacht, schlaf gut.","RO noapte ↔ noche."],
+["n:hasta luego","Erste Sätze","hasta luego","bis später","Me voy, hasta luego.","Ich geh, bis später.",""],
+["n:por favor","Erste Sätze","por favor","bitte","Un café, por favor.","Einen Kaffee, bitte.",""],
+["n:gracias","Erste Sätze","gracias","danke","Muchas gracias por todo.","Vielen Dank für alles.",""],
+["n:de nada","Erste Sätze","de nada","gern geschehen","– Gracias. – De nada.","Danke. – Gern.","≈ RO »pentru nimic«."],
+["n:perdón","Erste Sätze","perdón","Entschuldigung","Perdón, ¿qué hora es?","Entschuldigung, wie spät ist es?",""],
+["n:lo siento","Erste Sätze","lo siento","es tut mir leid","Lo siento mucho.","Es tut mir sehr leid.",""],
+["n:vale","Erste Sätze","vale","okay","Vale, perfecto.","Okay, perfekt.",""],
+["n:claro","Erste Sätze","claro","klar / natürlich","¡Claro que sí!","Na klar!",""],
+["n:¿qué tal?","Erste Sätze","¿qué tal?","wie geht's?","Hola, ¿qué tal todo?","Hallo, wie läuft's?",""],
+["n:me llamo…","Erste Sätze","me llamo…","ich heiße…","Me llamo Alex.","Ich heiße Alex.","RO mă cheamă – gleiche Wurzel (clamare)."],
+["n:encantado / encantada","Erste Sätze","encantado / encantada","freut mich","Encantado de conocerte.","Freut mich, dich kennenzulernen.","RO încântat – fast gleich!"],
+["n:no sé","Erste Sätze","no sé","ich weiß nicht","La verdad, no sé.","Ehrlich, ich weiß nicht.","≈ RO »nu știu«."],
+["n:más despacio","Erste Sätze","más despacio","langsamer","¿Puedes hablar más despacio?","Kannst du langsamer sprechen?",""],
+["n:¿qué significa…?","Erste Sätze","¿qué significa…?","was bedeutet…?","¿Qué significa »guay«?","Was bedeutet »guay«?","≈ RO »ce înseamnă«."],
+["n:¿qué?","Fragewörter","¿qué?","was?","¿Qué quieres?","Was willst du?","RO ce."],
+["n:¿quién?","Fragewörter","¿quién?","wer?","¿Quién es?","Wer ist das?","RO cine."],
+["n:¿dónde?","Fragewörter","¿dónde?","wo?","¿Dónde estás?","Wo bist du?","RO unde."],
+["n:¿cuándo?","Fragewörter","¿cuándo?","wann?","¿Cuándo llegas?","Wann kommst du an?","RO când."],
+["n:¿cómo?","Fragewörter","¿cómo?","wie?","¿Cómo estás?","Wie geht es dir?","RO cum."],
+["n:¿por qué?","Fragewörter","¿por qué?","warum?","¿Por qué no vienes?","Warum kommst du nicht?","RO de ce."],
+["n:porque","Fragewörter","porque","weil","No voy porque trabajo.","Ich gehe nicht, weil ich arbeite.","RO pentru că."],
+["n:¿cuánto?","Fragewörter","¿cuánto?","wie viel?","¿Cuánto es?","Was macht das?","RO cât."],
+["n:¿cuál?","Fragewörter","¿cuál?","welcher?","¿Cuál prefieres?","Welchen magst du lieber?","RO care."],
+["n:¿adónde?","Fragewörter","¿adónde?","wohin?","¿Adónde vas?","Wohin gehst du?","RO încotro."],
+["n:ser (soy)","Verben","ser (soy)","sein (Wesen, Herkunft)","Soy de Alemania.","Ich bin aus Deutschland.","≈ RO a fi."],
+["n:estar (estoy)","Verben","estar (estoy)","sein (Zustand, Ort)","Estoy en casa.","Ich bin zu Hause.","≈ RO a sta."],
+["n:tener (tengo)","Verben","tener (tengo)","haben","Tengo dos hermanos.","Ich habe zwei Geschwister.","RO a ține = halten; haben = a avea."],
+["n:ir (voy)","Verben","ir (voy)","gehen / fahren","Voy al trabajo.","Ich gehe zur Arbeit.",""],
+["n:venir (vengo)","Verben","venir (vengo)","kommen","¿Vienes conmigo?","Kommst du mit?","RO a veni."],
+["n:poder (puedo)","Verben","poder (puedo)","können","No puedo hoy.","Ich kann heute nicht.","RO a putea."],
+["n:saber (sé)","Verben","saber (sé)","wissen / können","Sé cocinar.","Ich kann kochen.","RO a ști."],
+["n:decir (digo)","Verben","decir (digo)","sagen","¿Qué dices?","Was sagst du?","RO a zice."],
+["n:ver (veo)","Verben","ver (veo)","sehen","Veo la tele.","Ich sehe fern.","RO a vedea."],
+["n:dar (doy)","Verben","dar (doy)","geben","¿Me das un momento?","Gibst du mir kurz?","RO a da."],
+["n:hablar","Verben","hablar","sprechen","Hablo un poco de español.","Ich spreche etwas Spanisch.",""],
+["n:comer","Verben","comer","essen","¿Comemos juntos?","Essen wir zusammen?",""],
+["n:beber","Verben","beber","trinken","No bebo café.","Ich trinke keinen Kaffee.","RO a bea."],
+["n:vivir","Verben","vivir","wohnen / leben","Vivo en Alemania.","Ich wohne in Deutschland.",""],
+["n:trabajar","Verben","trabajar","arbeiten","Trabajo por las mañanas.","Ich arbeite vormittags.",""],
+["n:estudiar","Verben","estudiar","studieren / lernen","Estudio español.","Ich lerne Spanisch.","RO a studia."],
+["n:necesitar","Verben","necesitar","brauchen","Necesito ayuda.","Ich brauche Hilfe.",""],
+["n:gustar (me gusta)","Verben","gustar (me gusta)","gefallen / mögen","Me gusta mucho.","Das gefällt mir sehr.","≈ RO »îmi place« – gleicher Satzbau!"],
+["n:pensar (pienso)","Verben","pensar (pienso)","denken","Pienso que sí.","Ich denke schon.","RO a păsa = kümmern – andere Bedeutung!"],
+["n:creer","Verben","creer","glauben","No creo.","Ich glaube nicht.","RO a crede."],
+["n:comprar","Verben","comprar","kaufen","Voy a comprar pan.","Ich gehe Brot kaufen.","RO a cumpăra."],
+["n:pagar","Verben","pagar","bezahlen","¿Pago yo?","Soll ich zahlen?","RO a plăti."],
+["n:buscar","Verben","buscar","suchen","Busco las llaves.","Ich suche die Schlüssel.",""],
+["n:encontrar (encuentro)","Verben","encontrar (encuentro)","finden","No encuentro el móvil.","Ich finde das Handy nicht.",""],
+["n:empezar (empiezo)","Verben","empezar (empiezo)","anfangen","Empiezo a las ocho.","Ich fange um acht an.",""],
+["n:terminar","Verben","terminar","beenden","Termino a las cinco.","Ich bin um fünf fertig.","RO a termina."],
+["n:volver (vuelvo)","Verben","volver (vuelvo)","zurückkommen","Vuelvo enseguida.","Ich bin gleich zurück.",""],
+["n:poner (pongo)","Verben","poner (pongo)","stellen / legen","¿Dónde pongo esto?","Wo stelle ich das hin?","RO a pune."],
+["n:traer (traigo)","Verben","traer (traigo)","mitbringen","¿Traigo algo?","Soll ich was mitbringen?",""],
+["n:preguntar","Verben","preguntar","fragen","Te quiero preguntar algo.","Ich will dich was fragen.",""],
+["n:ayudar","Verben","ayudar","helfen","¿Te ayudo?","Soll ich dir helfen?","RO a ajuta."],
+["n:conocer (conozco)","Verben","conocer (conozco)","kennen(lernen)","No conozco Sevilla.","Ich kenne Sevilla nicht.","RO a cunoaște."],
+["n:cocinar","Verben","cocinar","kochen","Hoy cocino yo.","Heute koche ich.",""],
+["n:limpiar","Verben","limpiar","putzen","Tengo que limpiar.","Ich muss putzen.",""],
+["n:descansar","Verben","descansar","sich ausruhen","Necesito descansar.","Ich muss mich ausruhen.",""],
+["n:levantarse","Verben","levantarse","aufstehen","Me levanto temprano.","Ich stehe früh auf.",""],
+["n:acostarse (me acuesto)","Verben","acostarse (me acuesto)","ins Bett gehen","Me acuesto tarde.","Ich gehe spät ins Bett.","≈ RO a se culca."],
+["n:ducharse","Verben","ducharse","duschen","Me ducho y salgo.","Ich dusche und gehe los.",""],
+["n:uno, dos, tres","Zahlen & Zeit","uno, dos, tres","eins, zwei, drei","Uno, dos, tres, ¡ya!","Eins, zwei, drei, los!","RO unu, doi, trei."],
+["n:cuatro, cinco, seis","Zahlen & Zeit","cuatro, cinco, seis","vier, fünf, sechs","Somos cinco.","Wir sind zu fünft.","RO patru, cinci, șase – cuatro/patru!"],
+["n:siete, ocho, nueve, diez","Zahlen & Zeit","siete, ocho, nueve, diez","sieben bis zehn","A las ocho y diez.","Um zehn nach acht.","ocho ↔ opt (lat. ct → ch / pt)."],
+["n:veinte, treinta, cincuenta","Zahlen & Zeit","veinte, treinta, cincuenta","20, 30, 50","Son veinte euros.","Das macht zwanzig Euro.",""],
+["n:cien","Zahlen & Zeit","cien","hundert","Cien por cien.","Hundert Prozent.",""],
+["n:¿qué hora es?","Zahlen & Zeit","¿qué hora es?","wie spät ist es?","¿Qué hora es? – Son las dos.","Wie spät? – Zwei Uhr.",""],
+["n:y media","Zahlen & Zeit","y media","halb (nach)","Son las tres y media.","Es ist halb vier.","Achtung: nach der VERGANGENEN Stunde, wie RO »și jumătate«."],
+["n:menos cuarto","Zahlen & Zeit","menos cuarto","Viertel vor","Las nueve menos cuarto.","Viertel vor neun.","≈ RO »fără un sfert«."],
+["n:lunes","Zahlen & Zeit","lunes","Montag","El lunes tengo clase.","Montag habe ich Unterricht.","RO luni."],
+["n:martes","Zahlen & Zeit","martes","Dienstag","El martes no puedo.","Dienstag kann ich nicht.","RO marți."],
+["n:miércoles","Zahlen & Zeit","miércoles","Mittwoch","Quedamos el miércoles.","Treffen wir uns Mittwoch.","RO miercuri."],
+["n:jueves","Zahlen & Zeit","jueves","Donnerstag","El jueves salgo.","Donnerstag gehe ich aus.","RO joi."],
+["n:viernes","Zahlen & Zeit","viernes","Freitag","¡Por fin viernes!","Endlich Freitag!","RO vineri."],
+["n:el fin de semana","Zahlen & Zeit","el fin de semana","das Wochenende","¿Qué tal el finde?","Wie war das Wochenende?",""],
+["n:el mes","Zahlen & Zeit","el mes","der Monat","El mes que viene.","Nächsten Monat.",""],
+["n:el año","Zahlen & Zeit","el año","das Jahr","Este año voy a viajar.","Dieses Jahr reise ich.","RO an."],
+["n:tarde","Zahlen & Zeit","tarde","spät","Llego tarde.","Ich komme zu spät.","RO târziu."],
+["n:pronto","Zahlen & Zeit","pronto","bald / früh","Hasta pronto.","Bis bald.",""],
+["n:siempre","Zahlen & Zeit","siempre","immer","Siempre llego tarde.","Ich bin immer spät.",""],
+["n:nunca","Zahlen & Zeit","nunca","nie","Nunca como carne.","Ich esse nie Fleisch.",""],
+["n:a veces","Zahlen & Zeit","a veces","manchmal","A veces cocino.","Manchmal koche ich.",""],
+["n:los padres","Familie","los padres","die Eltern","Mis padres trabajan.","Meine Eltern arbeiten.","RO părinți."],
+["n:el tío / la tía","Familie","el tío / la tía","Onkel / Tante","Mi tía es muy simpática.","Meine Tante ist sehr nett.",""],
+["n:el marido / la mujer","Familie","el marido / la mujer","Ehemann / Ehefrau","Su mujer es médica.","Seine Frau ist Ärztin.","RO muiere ist derb – mujer ist völlig neutral!"],
+["n:el novio / la novia","Familie","el novio / la novia","Freund / Freundin (Partner)","Mi novia vive aquí.","Meine Freundin wohnt hier.",""],
+["n:el amigo / la amiga","Familie","el amigo / la amiga","Freund / Freundin","Es un buen amigo.","Er ist ein guter Freund.","RO amic."],
+["n:el niño / la niña","Familie","el niño / la niña","das Kind","Los niños juegan.","Die Kinder spielen.",""],
+["n:la gente","Familie","la gente","die Leute","Hay mucha gente.","Es sind viele Leute da.","Singular! RO ginte."],
+["n:casado / soltero","Familie","casado / soltero","verheiratet / ledig","¿Estás casado?","Bist du verheiratet?","RO căsătorit."],
+["n:el desayuno","Essen","el desayuno","das Frühstück","El desayuno está listo.","Das Frühstück ist fertig.",""],
+["n:la comida","Essen","la comida","das Essen / Mittagessen","La comida está en la mesa.","Das Essen steht auf dem Tisch.",""],
+["n:el café","Essen","el café","der Kaffee","Un café solo.","Ein Espresso.",""],
+["n:la cerveza","Essen","la cerveza","das Bier","Dos cervezas, por favor.","Zwei Bier, bitte.",""],
+["n:el vino","Essen","el vino","der Wein","Una copa de vino.","Ein Glas Wein.","RO vin."],
+["n:la carne","Essen","la carne","das Fleisch","No como carne.","Ich esse kein Fleisch.","RO carne."],
+["n:el pescado","Essen","el pescado","der Fisch","Me gusta el pescado.","Ich mag Fisch.","RO pește."],
+["n:el pollo","Essen","el pollo","das Hähnchen","Pollo con arroz.","Hähnchen mit Reis.","RO pui."],
+["n:la fruta","Essen","la fruta","das Obst","Como mucha fruta.","Ich esse viel Obst.",""],
+["n:la verdura","Essen","la verdura","das Gemüse","La verdura es sana.","Gemüse ist gesund.","RO verdeață."],
+["n:el huevo","Essen","el huevo","das Ei","Dos huevos fritos.","Zwei Spiegeleier.","RO ou."],
+["n:la sal","Essen","la sal","das Salz","Falta sal.","Es fehlt Salz.","RO sare."],
+["n:el azúcar","Essen","el azúcar","der Zucker","Sin azúcar, por favor.","Ohne Zucker, bitte.","RO zahăr."],
+["n:la sopa","Essen","la sopa","die Suppe","La sopa quema.","Die Suppe ist heiß.","RO supă."],
+["n:el postre","Essen","el postre","der Nachtisch","¿Qué hay de postre?","Was gibt's zum Nachtisch?",""],
+["n:tener hambre","Essen","tener hambre","Hunger haben","Tengo mucha hambre.","Ich habe großen Hunger.","RO foame – f wurde zu h."],
+["n:tener sed","Essen","tener sed","Durst haben","Tengo sed.","Ich habe Durst.","RO sete."],
+["n:la calle","Unterwegs","la calle","die Straße","Vivo en esta calle.","Ich wohne in dieser Straße.","RO cale (Weg)."],
+["n:el centro","Unterwegs","el centro","das Zentrum","Vamos al centro.","Gehen wir ins Zentrum.",""],
+["n:la estación","Unterwegs","la estación","der Bahnhof","¿Dónde está la estación?","Wo ist der Bahnhof?",""],
+["n:el tren","Unterwegs","el tren","der Zug","El tren llega tarde.","Der Zug hat Verspätung.","RO tren."],
+["n:el autobús","Unterwegs","el autobús","der Bus","Cojo el autobús.","Ich nehme den Bus.",""],
+["n:el coche","Unterwegs","el coche","das Auto","Vamos en coche.","Wir fahren mit dem Auto.",""],
+["n:el aeropuerto","Unterwegs","el aeropuerto","der Flughafen","Te recojo en el aeropuerto.","Ich hole dich am Flughafen ab.",""],
+["n:el billete","Unterwegs","el billete","die Fahrkarte","Un billete de ida y vuelta.","Eine Hin- und Rückfahrkarte.","RO bilet."],
+["n:a la derecha","Unterwegs","a la derecha","rechts","Gira a la derecha.","Bieg rechts ab.","RO la dreapta."],
+["n:a la izquierda","Unterwegs","a la izquierda","links","Está a la izquierda.","Es ist links.",""],
+["n:todo recto","Unterwegs","todo recto","geradeaus","Sigue todo recto.","Geh immer geradeaus.",""],
+["n:cerca / lejos","Unterwegs","cerca / lejos","nah / weit","¿Está lejos?","Ist es weit?",""],
+["n:aquí / allí","Unterwegs","aquí / allí","hier / dort","Aquí tienes.","Hier, bitte.","RO aici."],
+["n:coger (cojo)","Unterwegs","coger (cojo)","nehmen (Bus, Sache)","Voy a coger un taxi.","Ich nehme ein Taxi.","In Spanien ganz normal (in Lateinamerika vulgär)."],
+["n:el piso","Zuhause","el piso","die Wohnung","Busco piso.","Ich suche eine Wohnung.",""],
+["n:la habitación","Zuhause","la habitación","das Zimmer","Mi habitación es pequeña.","Mein Zimmer ist klein.",""],
+["n:la cocina","Zuhause","la cocina","die Küche","Estoy en la cocina.","Ich bin in der Küche.","RO cuină (regional)."],
+["n:el baño","Zuhause","el baño","das Bad","¿El baño, por favor?","Wo ist das Bad?","RO baie."],
+["n:la cama","Zuhause","la cama","das Bett","Me voy a la cama.","Ich gehe ins Bett.",""],
+["n:la puerta","Zuhause","la puerta","die Tür","Cierra la puerta.","Mach die Tür zu.","RO poartă = Tor."],
+["n:la ventana","Zuhause","la ventana","das Fenster","Abre la ventana.","Mach das Fenster auf.",""],
+["n:la silla","Zuhause","la silla","der Stuhl","Coge una silla.","Nimm dir einen Stuhl.",""],
+["n:las llaves","Zuhause","las llaves","die Schlüssel","No encuentro las llaves.","Ich finde die Schlüssel nicht.","RO cheie (lat. clavis)."],
+["n:el móvil","Zuhause","el móvil","das Handy","Tengo el móvil sin batería.","Mein Akku ist leer.",""],
+["n:la nevera","Zuhause","la nevera","der Kühlschrank","No hay nada en la nevera.","Der Kühlschrank ist leer.",""],
+["n:¿cuánto cuesta?","Einkaufen","¿cuánto cuesta?","was kostet das?","¿Cuánto cuesta esto?","Was kostet das?","≈ RO »cât costă«."],
+["n:la tienda","Einkaufen","la tienda","der Laden","La tienda está cerrada.","Der Laden ist zu.",""],
+["n:el supermercado","Einkaufen","el supermercado","der Supermarkt","Voy al súper.","Ich gehe zum Supermarkt.",""],
+["n:el dinero","Einkaufen","el dinero","das Geld","No tengo dinero.","Ich habe kein Geld.","RO dinar."],
+["n:la tarjeta","Einkaufen","la tarjeta","die Karte (zum Zahlen)","¿Puedo pagar con tarjeta?","Kann ich mit Karte zahlen?",""],
+["n:en efectivo","Einkaufen","en efectivo","bar","Pago en efectivo.","Ich zahle bar.",""],
+["n:caro / barato","Einkaufen","caro / barato","teuer / billig","Es demasiado caro.","Das ist zu teuer.",""],
+["n:la ropa","Einkaufen","la ropa","die Kleidung","Tengo que lavar la ropa.","Ich muss Wäsche waschen.",""],
+["n:la talla","Einkaufen","la talla","die Größe","¿Qué talla usas?","Welche Größe trägst du?",""],
+["n:abierto / cerrado","Einkaufen","abierto / cerrado","offen / geschlossen","Está abierto.","Es ist geöffnet.","RO închis (inclusus)."],
+["n:bueno / malo","Beschreiben","bueno / malo","gut / schlecht","Es una buena idea.","Das ist eine gute Idee.","RO bun."],
+["n:grande / pequeño","Beschreiben","grande / pequeño","groß / klein","Un piso pequeño.","Eine kleine Wohnung.",""],
+["n:nuevo / viejo","Beschreiben","nuevo / viejo","neu / alt","Mi móvil es nuevo.","Mein Handy ist neu.","RO nou / vechi."],
+["n:bonito / feo","Beschreiben","bonito / feo","schön / hässlich","¡Qué bonito!","Wie schön!",""],
+["n:fácil / difícil","Beschreiben","fácil / difícil","leicht / schwer","No es fácil.","Das ist nicht leicht.",""],
+["n:contento","Beschreiben","contento","zufrieden / froh","Estoy muy contento.","Ich bin sehr froh.","RO content."],
+["n:triste","Beschreiben","triste","traurig","¿Por qué estás triste?","Warum bist du traurig?","RO trist."],
+["n:enfadado","Beschreiben","enfadado","sauer","No estoy enfadado.","Ich bin nicht sauer.",""],
+["n:nervioso","Beschreiben","nervioso","nervös","Me pongo nervioso al hablar.","Beim Sprechen werde ich nervös.",""],
+["n:simpático","Beschreiben","simpático","nett","Es muy simpática.","Sie ist sehr nett.","RO simpatic."],
+["n:majo","Beschreiben","majo","nett, sympathisch (Spanien)","Tu primo es muy majo.","Dein Cousin ist echt nett.",""],
+["n:guay","Beschreiben","guay","cool","¡Qué guay!","Wie cool!",""],
+["n:divertido","Beschreiben","divertido","lustig","Fue muy divertido.","Es war sehr lustig.",""],
+["n:aburrido","Beschreiben","aburrido","langweilig","Qué película más aburrida.","Was für ein langweiliger Film.",""],
+["n:caliente / frío","Beschreiben","caliente / frío","heiß / kalt","El café está frío.","Der Kaffee ist kalt.","RO cald = warm."],
+["n:mucho / poco","Beschreiben","mucho / poco","viel / wenig","Hablo poco.","Ich spreche wenig.","RO mult / puțin."],
+["n:demasiado","Beschreiben","demasiado","zu (viel)","Hablas demasiado rápido.","Du sprichst zu schnell.",""],
+["n:bastante","Beschreiben","bastante","ziemlich / genug","Está bastante bien.","Das ist ziemlich gut.",""],
+["n:me duele…","Gesundheit & Wetter","me duele…","mir tut … weh","Me duele la cabeza.","Ich habe Kopfschmerzen.","≈ RO »mă doare« – fast gleich!"],
+["n:la cabeza","Gesundheit & Wetter","la cabeza","der Kopf","Me duele la cabeza.","Mein Kopf tut weh.","RO cap."],
+["n:el estómago","Gesundheit & Wetter","el estómago","der Magen","Me duele el estómago.","Ich habe Bauchweh.","RO stomac."],
+["n:la fiebre","Gesundheit & Wetter","la fiebre","das Fieber","Tengo fiebre.","Ich habe Fieber.","RO febră."],
+["n:el médico","Gesundheit & Wetter","el médico","der Arzt","Voy al médico.","Ich gehe zum Arzt.","RO medic."],
+["n:encontrarse mal","Gesundheit & Wetter","encontrarse mal","sich schlecht fühlen","Me encuentro mal.","Mir geht's nicht gut.",""],
+["n:hace calor","Gesundheit & Wetter","hace calor","es ist heiß","¡Qué calor hace!","Ist das heiß!",""],
+["n:hace frío","Gesundheit & Wetter","hace frío","es ist kalt","Hoy hace frío.","Heute ist es kalt.","RO frig."],
+["n:llueve","Gesundheit & Wetter","llueve","es regnet","Está lloviendo.","Es regnet gerade.","RO plouă (lat. pl → ll)."],
+["n:el sol","Gesundheit & Wetter","el sol","die Sonne","Hace sol.","Die Sonne scheint.","RO soare."],
+["n:el trabajo","Freizeit & Arbeit","el trabajo","die Arbeit","Tengo mucho trabajo.","Ich habe viel Arbeit.",""],
+["n:currar","Freizeit & Arbeit","currar","arbeiten (locker)","Mañana curro.","Morgen muss ich ran.",""],
+["n:la universidad","Freizeit & Arbeit","la universidad","die Uni","Voy a la universidad.","Ich gehe zur Uni.",""],
+["n:el examen","Freizeit & Arbeit","el examen","die Prüfung","Tengo un examen.","Ich habe eine Prüfung.","RO examen."],
+["n:las vacaciones","Freizeit & Arbeit","las vacaciones","der Urlaub","Estoy de vacaciones.","Ich habe Urlaub.","RO vacanță."],
+["n:el viaje","Freizeit & Arbeit","el viaje","die Reise","¡Buen viaje!","Gute Reise!","RO voiaj."],
+["n:la playa","Freizeit & Arbeit","la playa","der Strand","Vamos a la playa.","Gehen wir an den Strand.","RO plajă."],
+["n:la peli","Freizeit & Arbeit","la peli","der Film","¿Vemos una peli?","Schauen wir einen Film?",""],
+["n:el deporte","Freizeit & Arbeit","el deporte","der Sport","Hago deporte.","Ich treibe Sport.",""],
+["n:pasear","Freizeit & Arbeit","pasear","spazieren gehen","Vamos a pasear.","Gehen wir spazieren.",""],
+["n:salir de fiesta","Freizeit & Arbeit","salir de fiesta","feiern gehen","El sábado salimos de fiesta.","Samstag gehen wir feiern.",""],
+["n:quedarse en casa","Freizeit & Arbeit","quedarse en casa","zu Hause bleiben","Me quedo en casa.","Ich bleibe zu Hause.",""]
+);
+STARTERS.push(
+["s15","Mira…","Schau mal…","Etwas erklären oder widersprechen.","Mira, es que hoy no puedo.","Schau, heute kann ich einfach nicht.","≈ RO »uite…«"],
+["s16","Bueno…","Na ja… / Also gut…","Antwort beginnen oder einlenken.","Bueno, vale, voy contigo.","Na gut, ich komme mit.","≈ RO »bine…«"],
+["s17","En plan…","So nach dem Motto…","Sehr umgangssprachlich erklären.","Algo tranquilo, en plan cena en casa.","Was Ruhiges, so Essen zu Hause.","≈ RO »gen…«"],
+["s18","¿En serio?","Echt jetzt?","Reagieren, ohne viel zu sagen.","¿En serio? ¡No me digas!","Echt? Sag bloß!","≈ RO »serios?« – fast gleich."],
+["s19","¡Qué bien!","Wie schön!","Freude zeigen und Zeit gewinnen.","¡Qué bien! Me alegro mucho.","Wie schön! Freut mich sehr.","≈ RO »ce bine!« – 1:1"],
+["s20","¿Y tú?","Und du?","Den Ball zurückspielen.","Yo bien. ¿Y tú?","Mir geht's gut. Und dir?","≈ RO »și tu?«"]
+);
+DRILLS.push(
+["t23","pres","Mi hermano ___ en Berlín.","vivir (él)",["vive"],"Mein Bruder wohnt in Berlin.","-ir, 3. Person: -e."],
+["t24","pres","Nosotros ___ a las dos.","comer (nosotros)",["comemos"],"Wir essen um zwei.","-er: -emos."],
+["t25","pres","¿Vosotros ___ inglés?","hablar (vosotros)",["habláis"],"Sprecht ihr Englisch?","-ar bei vosotros: -áis."],
+["t26","pres","Yo ___ veinte años.","tener (yo)",["tengo"],"Ich bin zwanzig.","Alter mit tener!"],
+["t27","pres","¿Dónde ___ tú?","estar (tú)",["estás"],"Wo bist du?","Ort → estar."],
+["t28","pres","Ella ___ muy simpática.","ser (ella)",["es"],"Sie ist sehr nett.","Charakter → ser."],
+["t29","pres","No ___ cocinar.","saber (yo)",["sé"],"Ich kann nicht kochen.","yo sé ist unregelmäßig."],
+["t30","pres","Me ___ las películas españolas.","gustar (ellas)",["gustan"],"Ich mag spanische Filme.","Plural-Subjekt → gustan."],
+["t31","pres","¿A qué hora ___ el tren?","salir (él)",["sale"],"Wann fährt der Zug?","yo salgo, él sale."],
+["t32","pres","Yo ___ la mesa.","poner (yo)",["pongo"],"Ich decke den Tisch.","Unregelmäßiges yo: -go."],
+["t33","pres","¿___ un café conmigo?","querer (tú)",["quieres"],"Willst du einen Kaffee mit mir?","e → ie."],
+["t34","pres","Nosotros ___ a casa.","volver (nosotros)",["volvemos"],"Wir gehen nach Hause zurück.","Bei nosotros kein Stammwechsel."],
+["t35","perf","Todavía no ___.","desayunar (yo)",["he desayunado"],"Ich habe noch nicht gefrühstückt.","»todavía no« → Perfecto."],
+["t36","perf","¿Dónde ___ las llaves?","poner (tú)",["has puesto"],"Wo hast du die Schlüssel hingelegt?","poner → puesto."],
+["t37","perf","Mi madre me ___.","llamar (ella)",["ha llamado"],"Meine Mutter hat mich angerufen.","ha + -ado."],
+["t38","perf","Nunca ___ paella.","hacer (nosotros)",["hemos hecho"],"Wir haben noch nie Paella gemacht.","hacer → hecho."],
+["t39","perf","¿___ ya?","volver (ellos)",["han vuelto"],"Sind sie schon zurück?","volver → vuelto."],
+["t40","perf","Hoy no te ___.","escribir (yo)",["he escrito"],"Heute habe ich dir nicht geschrieben.","escribir → escrito."],
+["t41","perf","¿Qué ___?","decir (tú)",["has dicho"],"Was hast du gesagt?","decir → dicho."],
+["t42","indef","Ayer ___ pizza.","comer (nosotros)",["comimos"],"Gestern haben wir Pizza gegessen.","-er: -imos."],
+["t43","indef","El lunes ___ con mi jefe.","hablar (yo)",["hablé"],"Montag habe ich mit dem Chef gesprochen.","-ar, yo: -é."],
+["t44","indef","¿Cuándo ___?","llegar (tú)",["llegaste"],"Wann bist du angekommen?","-ar, tú: -aste."],
+["t45","indef","Mi prima ___ ayer.","llamar (ella)",["llamó"],"Meine Cousine hat gestern angerufen.","-ó mit Akzent."],
+["t46","indef","El sábado no ___ venir.","poder (yo)",["pude"],"Samstag konnte ich nicht kommen.","Stamm pud-."],
+["t47","indef","¿Qué te ___?","decir (él)",["dijo"],"Was hat er dir gesagt?","Stamm dij-."],
+["t48","indef","La semana pasada ___ mucho frío.","hacer (él)",["hizo"],"Letzte Woche war es sehr kalt.","hizo mit z."],
+["t49","indef","Anoche ___ una serie.","ver (yo)",["vi"],"Gestern Abend habe ich eine Serie gesehen.","vi – ohne Akzent."],
+["t50","impf","Antes ___ en Múnich.","vivir (nosotros)",["vivíamos"],"Früher haben wir in München gewohnt.","-ir: -íamos."],
+["t51","impf","De niño no me ___ la verdura.","gustar (ella)",["gustaba"],"Als Kind mochte ich kein Gemüse.","Vorliebe früher → Imperfecto."],
+["t52","impf","Siempre ___ al parque.","ir (nosotros)",["íbamos"],"Wir gingen immer in den Park.","ir: iba, ibas, iba, íbamos."],
+["t53","impf","Mi abuela ___ muy bien.","cocinar (ella)",["cocinaba"],"Meine Oma kochte sehr gut.","Dauerzustand früher."],
+["t54","impf","___ las diez de la noche.","ser (ellas)",["eran"],"Es war zehn Uhr abends.","Uhrzeit in der Vergangenheit → Imperfecto."],
+["t55","impf","No salí porque ___ cansado.","estar (yo)",["estaba"],"Ich ging nicht raus, weil ich müde war.","Grund/Zustand → Imperfecto."],
+["t56","fut","El sábado ___ al cine.","ir (nosotros)",["vamos a ir"],"Samstag gehen wir ins Kino.","vamos a ir – ganz normal."],
+["t57","fut","¿___ a la fiesta?","venir (tú)",["vas a venir"],"Kommst du zur Party?","vas a + venir."],
+["t58","fut","Mis padres ___ en verano.","venir (ellos)",["van a venir"],"Meine Eltern kommen im Sommer.","van a + Infinitiv."],
+["t59","fut","Hoy ___ temprano.","acostarse (yo)",["me voy a acostar"],"Heute gehe ich früh ins Bett.","me voy a acostar / voy a acostarme."]
+);
+QUICK.push(
+["q19","Smalltalk","¿Cómo te llamas?","Wie heißt du?","Sag deinen Namen (Alex).","Me llamo Alex.","Soy Alex, encantado.","nombre es"],
+["q20","Smalltalk","¿Cuántos años tienes?","Wie alt bist du?","Du bist 25.","Tengo veinticinco años.","Veinticinco, ¿y tú?","soy año"],
+["q21","Smalltalk","¿Dónde vives?","Wo wohnst du?","Du wohnst in Deutschland.","Vivo en Alemania.","Ahora mismo vivo en Alemania.","estoy de"],
+["q22","Smalltalk","¿En qué trabajas?","Was arbeitest du?","Du studierst noch.","Todavía estoy estudiando.","De momento estoy estudiando.","soy trabajo"],
+["q23","Smalltalk","¿Qué idiomas hablas?","Welche Sprachen sprichst du?","Deutsch, Englisch und etwas Spanisch.","Hablo alemán, inglés y un poco de español.","Alemán, inglés y algo de español.","habla mucho"],
+["q24","Essen","¿Qué quieres comer?","Was willst du essen?","Dir ist es egal.","Me da igual.","Me da igual, lo que quieras.","soy es"],
+["q25","Essen","¿Tienes hambre?","Hast du Hunger?","Ja, sehr.","Sí, tengo mucha hambre.","¡Uf, me muero de hambre!","estoy mucho"],
+["q26","Essen","¿Quieres un poco más?","Willst du noch etwas?","Ein bisschen, bitte.","Sí, un poquito, por favor.","Vale, pero solo un poquito.","mucho de"],
+["q27","Alltag","¿Qué hora es?","Wie spät ist es?","Es ist halb fünf.","Son las cuatro y media.","Las cuatro y media.","cinco es"],
+["q28","Alltag","¿Dónde está el baño?","Wo ist das Bad?","Am Ende rechts.","Al fondo a la derecha.","Al fondo, a la derecha.","en izquierda"],
+["q29","Alltag","¿Puedes venir un momento?","Kannst du kurz kommen?","Ich komme schon.","Sí, ya voy.","¡Voy!","vengo estoy"],
+["q30","Alltag","¿Has visto mis llaves?","Hast du meine Schlüssel gesehen?","Ich glaube, sie sind in der Küche.","Creo que están en la cocina.","Me suena que están en la cocina.","es son"],
+["q31","Pläne","¿Tienes planes para esta noche?","Hast du heute Abend Pläne?","Nein, ich bleibe zu Hause.","No, me quedo en casa.","Qué va, me quedo en casa tranquilo.","estoy voy"],
+["q32","Pläne","¿Te apetece dar una vuelta?","Lust auf einen Spaziergang?","Ja, warum nicht.","Sí, ¿por qué no?","¡Venga, vamos!","porque sé"],
+["q33","Pläne","¿A qué hora quedamos?","Wann treffen wir uns?","Um sieben, passt dir das?","A las siete, ¿te va bien?","¿A las siete te viene bien?","en la"],
+["q34","Gefühle","¿Qué te pasa?","Was ist los?","Nichts, ich bin nur müde.","Nada, solo estoy cansado.","Nada, es que estoy reventado.","soy sólo"],
+["q35","Gefühle","¡He aprobado el examen!","Ich habe die Prüfung bestanden!","Gratuliere ihm.","¡Enhorabuena! ¡Qué bien!","¡Qué guay, enhorabuena!","felicidad muy"],
+["q36","Meinung","¿Te gusta el fútbol?","Magst du Fußball?","Nicht so sehr.","No mucho, la verdad.","La verdad es que no me va mucho.","muy gusto"],
+["q37","Meinung","¿Qué prefieres, playa o montaña?","Strand oder Berge?","Lieber Strand.","Prefiero la playa.","Yo, playa sin duda.","prefiere el"],
+["q38","Einkaufen","¿En qué puedo ayudarle?","Womit kann ich Ihnen helfen?","Du schaust nur.","Solo estoy mirando, gracias.","Nada, solo miro, gracias.","veo soy"],
+["q39","Einkaufen","¿Va a pagar con tarjeta?","Zahlen Sie mit Karte?","Nein, bar.","No, en efectivo.","No, en metálico.","con la"],
+["q40","Rettung","¿Me entiendes?","Verstehst du mich?","Nicht ganz, bitte langsamer.","No del todo, más despacio, por favor.","Perdona, ¿me lo dices más despacio?","muy entiende"],
+["q41","Vergangenheit","¿Dónde estuviste ayer?","Wo warst du gestern?","Bei Freunden.","Estuve en casa de unos amigos.","Nada, en casa de unos colegas.","estaba a"],
+["q42","Vergangenheit","¿Has estado alguna vez en España?","Warst du schon mal in Spanien?","Ja, zweimal.","Sí, he estado dos veces.","Sí, un par de veces.","fui vez"],
+["q43","Familie","¿Dónde viven tus abuelos?","Wo wohnen deine Großeltern?","In einem kleinen Dorf.","Viven en un pueblo pequeño.","En un pueblecito.","vive una"],
+["q44","Familie","¿Cómo es tu hermana?","Wie ist deine Schwester so?","Nett und sehr lustig.","Es simpática y muy divertida.","Es muy maja y súper graciosa.","está mucho"]
+);
+MINI.push(
+["m6","pres","¿Cómo es un día normal para ti?","Wie sieht ein normaler Tag bei dir aus?","Nenne zwei Dinge mit me levanto / trabajo…","Me levanto a las siete y luego trabajo.","Pues me levanto sobre las siete y me voy a currar."],
+["m7","perf","¿Qué has hecho esta semana?","Was hast du diese Woche gemacht?","Antworte mit he…","He trabajado mucho y he visto a mis amigos.","Pues he currado un montón y he quedado con la gente."],
+["m8","indef","¿Qué hiciste el fin de semana?","Was hast du am Wochenende gemacht?","Zwei Aktivitäten im Indefinido.","Salí con amigos y dormí mucho.","El sábado salí y el domingo no hice nada."],
+["m9","impf","¿Qué hacías de niño en verano?","Was hast du als Kind im Sommer gemacht?","Antworte mit -aba / -ía.","Jugaba en la calle y comía helados.","Me pasaba el día en la calle jugando."],
+["m10","fut","¿Qué vas a hacer mañana?","Was machst du morgen?","Antworte mit voy a…","Voy a estudiar y después voy a cocinar.","Primero voy a estudiar y luego ya veré."]
+);
+DIALOGS.push(
+{"id":"d7","t":"👋 Jemanden kennenlernen","turns":[["Hola, creo que no nos conocemos. Soy Lucía.","Hallo, wir kennen uns noch nicht. Ich bin Lucía.","Begrüße sie und stell dich vor (Alex).","Hola, me llamo Alex. Encantado.","¡Hola! Soy Alex, mucho gusto.","soy es"],["¿Y de dónde eres, Alex?","Und woher kommst du?","Aus Deutschland. Und du?","Soy de Alemania. ¿Y tú?","De Alemania, ¿y tú?","estoy en"],["Yo soy de Valencia. ¿Qué haces aquí?","Ich bin aus Valencia. Was machst du hier?","Ich mache Urlaub.","Estoy de vacaciones.","He venido de vacaciones unos días.","soy en"],["¿Te lo estás pasando bien?","Gefällt es dir?","Ja, sehr. Die Stadt ist wunderschön.","Sí, mucho. La ciudad es preciosa.","¡Me está encantando!","está muy"]]},
+{"id":"d8","t":"🗺️ Nach dem Weg fragen","turns":[["¿Sí? Dime.","Ja? Sag.","Frag nach dem Bahnhof.","Perdona, ¿dónde está la estación?","Oye, perdona, ¿para ir a la estación?","es hay"],["Está un poco lejos. ¿Vas andando?","Etwas weit. Gehst du zu Fuß?","Ja. Wie lange dauert es?","Sí. ¿Cuánto se tarda?","Sí, ¿cuánto tardo más o menos?","cuándo es"],["Unos veinte minutos. Sigue todo recto.","Etwa 20 Minuten. Immer geradeaus.","Geradeaus und dann?","¿Todo recto y después?","Vale, todo recto, ¿y luego?","derecho que"],["Luego giras a la derecha.","Dann biegst du rechts ab.","Bedanke dich.","Vale, muchas gracias.","¡Genial, mil gracias!","mucho por"]]},
+{"id":"d9","t":"🛍️ Kleidung kaufen","turns":[["Hola, ¿te puedo ayudar?","Hallo, kann ich dir helfen?","Du suchst eine Jacke.","Sí, busco una chaqueta.","Sí, estaba buscando una chaqueta.","un miro"],["¿Qué talla usas?","Welche Größe?","Größe M.","La mediana.","Una M, creo.","el medio"],["Aquí tienes. ¿Qué tal te queda?","Hier. Wie passt sie?","Gut, aber etwas groß.","Bien, pero me queda un poco grande.","Me gusta, pero me está un pelín grande.","es soy"],["Te traigo una más pequeña.","Ich bringe dir eine kleinere.","Frag nach dem Preis.","Vale. ¿Cuánto cuesta?","Genial. ¿Y cuánto vale?","qué es"]]},
+{"id":"d10","t":"🩺 Beim Arzt","turns":[["Buenos días. ¿Qué te pasa?","Guten Morgen. Was fehlt dir?","Du hast Kopfschmerzen und Fieber.","Me duele la cabeza y tengo fiebre.","Me encuentro fatal: dolor de cabeza y fiebre.","duelo estoy"],["¿Desde cuándo?","Seit wann?","Seit gestern.","Desde ayer.","Desde ayer por la noche.","hace en"],["¿Has tomado algo?","Hast du etwas genommen?","Nein, noch nichts.","No, todavía nada.","Qué va, no he tomado nada.","ya algo"],["Descansa y bebe mucha agua.","Ruh dich aus und trink viel.","Bedanke dich und verabschiede dich.","Vale, gracias. Adiós.","De acuerdo, muchas gracias. ¡Hasta luego!","por de"]]},
+{"id":"d11","t":"🏠 Über die Wohnung sprechen","turns":[["¿Qué tal tu piso nuevo?","Wie ist die neue Wohnung?","Klein, aber sehr gemütlich.","Es pequeño, pero muy acogedor.","Es chiquitín, pero muy mono.","está mucho"],["¿Cuántas habitaciones tiene?","Wie viele Zimmer?","Zwei Zimmer und eine Küche.","Tiene dos habitaciones y una cocina.","Dos habitaciones y la cocina.","hay son"],["¿Y está lejos del centro?","Ist es weit vom Zentrum?","Nein, zehn Minuten mit dem Bus.","No, está a diez minutos en autobús.","Qué va, a diez minutitos en bus.","es por"],["¡Qué bien! ¿Cuándo me invitas?","Wann lädst du mich ein?","Komm Samstag zum Abendessen!","¡Ven a cenar el sábado!","¡Pásate el sábado y cenamos!","viene comer"]]},
+{"id":"d12","t":"🎂 Geburtstag in der Familie","turns":[["¡Mira quién está aquí! Pasa, pasa.","Schau, wer da ist! Komm rein.","Gratuliere zum Geburtstag.","¡Feliz cumpleaños!","¡Felicidades! ¡Que cumplas muchos más!","alegre año"],["¡Gracias, cariño! ¿Cómo va todo?","Danke! Wie läuft alles?","Sehr gut, ich lerne Spanisch.","Muy bien, estoy aprendiendo español.","Genial, ando aprendiendo español.","soy aprendo"],["¡Se nota! Hablas muy bien.","Das merkt man! Du sprichst gut.","Bedank dich: Du verstehst mehr, als du sprichst.","Gracias, entiendo más de lo que hablo.","¡Qué va! Entiendo más de lo que digo.","que la"],["¿Quieres un trozo de tarta?","Ein Stück Kuchen?","Ja gern, ein kleines.","Sí, un trozo pequeño, por favor.","¡Venga, pero un trocito!","poco de"]]}
+);
+/* Nutzen fürs Sprechen: 1 = zuerst lernen */
+const LEVEL={"Erste Sätze":1,"Fragewörter":1,"Verben":1,"Zahlen & Zeit":1,"Familie":1,"Essen":1,"Unterwegs":2,"Zuhause":2,"Einkaufen":2,"Beschreiben":2,"Gesundheit & Wetter":2,"Freizeit & Arbeit":3,"Rettungsanker":1,"Alltag":1,"Verbformen":2,"Falsche Freunde":3,"Eigene":0};
+const ICON={"Erste Sätze":"👋","Fragewörter":"❓","Verben":"🏃","Zahlen & Zeit":"🕐","Familie":"👨‍👩‍👧","Essen":"🥘","Alltag":"☀️","Unterwegs":"🚆","Zuhause":"🏠","Einkaufen":"🛍️","Beschreiben":"🎨","Gesundheit & Wetter":"🩺","Freizeit & Arbeit":"🏖️","Falsche Freunde":"⚠️","Verbformen":"⏳","Rettungsanker":"🛟","Eigene":"✏️"};
+const ORDER=["Eigene","Erste Sätze","Rettungsanker","Fragewörter","Verben","Familie","Essen","Alltag","Zahlen & Zeit","Verbformen","Beschreiben","Unterwegs","Zuhause","Einkaufen","Gesundheit & Wetter","Freizeit & Arbeit","Falsche Freunde"];
+
+/* ================= SPEICHER ================= */
+const KEY="spanischCoach.v1", DAY=864e5;
+const fresh=()=>({v:1,goal:20,rate:"slow",theme:"",mode:"tiles",pace:false,hide:false,xp:0,srs:{},dlg:{},days:{},tense:{},weak:{},skips:{},confusions:[],errors:[],recent:[],custom:[]});
+let S=fresh(), storageOK=true;
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(),JSON.parse(raw));}catch(e){storageOK=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOK=false}}
+
+const dkey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const today=()=>S.days[dkey()]||(S.days[dkey()]={ex:0,sec:0,new:0});
+const dayStart=(off=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+off);return d.getTime()};
+const STREAK_MIN=5;
+function streak(){let n=0;const d=new Date();d.setHours(12,0,0,0);
+  if((S.days[dkey(d)]?.ex||0)<STREAK_MIN)d.setDate(d.getDate()-1);
+  while((S.days[dkey(d)]?.ex||0)>=STREAK_MIN){n++;d.setDate(d.getDate()-1)}return n}
+
+/* Aktive Lernzeit: zählt nur, wenn die App sichtbar ist und zuletzt getippt wurde */
+let lastTouch=Date.now();
+["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>lastTouch=Date.now(),true));
+setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastTouch<60000){today().sec+=5;save()}},5000);
+
+function done(topic,xp){const t=today();t.ex++;S.xp+=xp;S.updated=Date.now();
+  S.recent=[topic,...S.recent.filter(x=>x!==topic)].slice(0,12);save();
+  if(t.ex===STREAK_MIN)toast("🔥 Streak für heute gesichert!")}
+function markWeak(id,label,d=1){const w=S.weak[id]||(S.weak[id]={label,n:0});w.n=Math.max(0,w.n+d);if(!w.n)delete S.weak[id];save()}
+function markSkip(id,label){S.updated=Date.now();const w=S.skips[id]||(S.skips[id]={label,n:0});w.n++;save()}
+function logError(type,prompt,typed,right){S.errors.unshift({d:dkey(),type,prompt,typed,right});S.errors.length=Math.min(S.errors.length,30);save()}
+
+/* ================= SRS (SM-2 vereinfacht) ================= */
+function allCards(){
+  return [...CARDS.map(c=>({id:c[0],deck:c[1],es:c[2],de:c[3],ex:c[4],exde:c[5],ro:c[6],ff:c[7]})),
+    ...STARTERS.map(s=>({id:s[0],deck:"Rettungsanker",es:s[1],de:s[2],ex:s[4],exde:s[5],ro:s[6]})),
+    ...S.custom.map(c=>({id:c.id,deck:"Eigene",es:c.es,de:c.de,ex:c.ex||"",exde:"",ro:c.ro||""}))];
+}
+function nextState(st,g){ // g: 0 Nochmal, 1 Schwer, 2 Gut, 3 Einfach
+  const s=st?{...st}:{ef:2.5,reps:0,iv:0,due:0,lapses:0};
+  if(g===0){s.ef=Math.max(1.3,s.ef-.2);if(s.reps)s.lapses++;s.reps=0;s.iv=0;s.due=Date.now();return s}
+  if(g===1){s.ef=Math.max(1.3,s.ef-.15);s.iv=Math.max(1,Math.round(s.iv*1.2))}
+  if(g===2){s.iv=s.reps===0?1:s.reps===1?3:Math.round(s.iv*s.ef)}
+  if(g===3){s.ef+=.15;s.iv=s.reps===0?4:Math.round(Math.max(s.iv,1)*s.ef*1.3)}
+  s.iv=Math.min(s.iv,365);s.reps++;s.due=dayStart(s.iv);return s;
+}
+const dueCards=deck=>allCards().filter(c=>(!deck||c.deck===deck)&&S.srs[c.id]&&S.srs[c.id].due<=Date.now());
+/* Nach Niveau, innerhalb eines Niveaus reihum aus den Themen. Themen mit Schwächen rücken vor. */
+function newCards(deck){
+  const all=allCards(), weakDecks=new Set(all.filter(c=>S.weak[c.id]).map(c=>c.deck)), pos={};
+  return all.filter(c=>(!deck||c.deck===deck)&&!S.srs[c.id]).map(c=>{
+    pos[c.deck]=(pos[c.deck]||0)+1;
+    const lvl=(LEVEL[c.deck]??2)-(weakDecks.has(c.deck)?.5:0);
+    return {c,key:[lvl,Math.ceil(pos[c.deck]/2),ORDER.indexOf(c.deck)]};
+  }).sort((a,b)=>a.key[0]-b.key[0]||a.key[1]-b.key[1]||a.key[2]-b.key[2]).map(x=>x.c);
+}
+const nextDialog=()=>DIALOGS.map((d,i)=>({d,i,n:S.dlg[d.id]||0})).sort((a,b)=>a.n-b.n||a.i-b.i)[0].d;
+const weakTense=()=>Object.entries(S.tense).filter(([,v])=>v.bad).sort((a,b)=>a[1].ok/(a[1].ok+a[1].bad)-b[1].ok/(b[1].ok+b[1].bad))[0]?.[0];
+const newLimit=()=>({10:6,20:10,30:15})[S.goal];
+function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ================= HELFER ================= */
+const $=s=>document.querySelector(s), view=$("#view");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:…»«"']/g,"").replace(/\s+/g," ").trim();
+const bare=s=>norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+function h(el,html){el.innerHTML=html;return el}
+function on(sel,fn,root=view){root.querySelectorAll(sel).forEach(b=>b.addEventListener("click",e=>fn(b,e)))}
+
+const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.createElement)return;
+  for(let i=0;i<40;i++){const p=document.createElement("b");p.className="conf";
+    p.style.cssText="left:"+Math.random()*100+"vw;background:"+["#f97316","#facc15","#22c55e","#e11d48","#38bdf8"][i%5]+";animation-delay:"+Math.random()*.5+"s";
+    document.body.append(p);setTimeout(()=>p.remove(),2600)}
+}
+
+/* Sprachausgabe */
+let voice=null;
+function pickVoice(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices();
+  voice=v.find(x=>/es[-_]ES/i.test(x.lang)&&/google|natural|premium|enhanced|monica|mónica|elvira/i.test(x.name))||v.find(x=>/es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text,onend){
+  if(!window.speechSynthesis){toast("Dieser Browser hat keine Sprachausgabe.");onend&&onend();return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/→.*|\(.*?\)/g,"").replace(/\/a(?![a-záéíóúñ])/g,"").replace(/\//g,", "));
+  u.lang="es-ES";if(voice)u.voice=voice;u.rate=S.rate==="slow"?.65:1;
+  if(onend)u.onend=onend;speechSynthesis.speak(u);
+}
+const sayBtn=(t,label="🔊")=>`<button class="sm" data-say="${esc(t)}" aria-label="Anhören">${label}</button>`;
+const shadowBtn=t=>`<button class="sm" data-shadow="${esc(t)}">🗣️ Nachsprechen</button>`;
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-say]");if(s){speak(s.dataset.say);return}
+  const w=e.target.closest("[data-shadow]");if(w){w.textContent="👂 Hör zu…";
+    speak(w.dataset.shadow,()=>{w.textContent="🎙️ Jetzt du – laut!";setTimeout(()=>w.textContent="🗣️ Nochmal",Math.max(2500,w.dataset.shadow.length*110))})}
+});
+
+/* ================= ANTWORT-WIDGET (Bausteine / Tippen / Laut) ================= */
+let paceTimer=null;
+/* o: {prompt, de, task, model, natural, extra, say, topic, id, label}; after(rating) */
+function answerWidget(box,o,after){
+  clearTimeout(paceTimer);
+  const render=()=>{
+    h(box,`
+      <div class="card">
+        <div class="row"><span class="tag">${esc(o.topic)}</span><span class="grow"></span>
+          <button class="sm" data-a="hide">${S.hide?"👁️ Text zeigen":"🙈 Nur hören"}</button></div>
+        <p class="es">${S.hide?"🎧 …":esc(o.prompt)}</p>
+        <div class="row">${sayBtn(o.say||o.prompt,"🔊 Anhören")}<button class="sm" data-a="de">🇩🇪 Übersetzen</button></div>
+        <p class="mut" data-de hidden>${esc(o.de)}</p>
+        <p><b>Deine Antwort:</b> ${esc(o.task)}</p>
+        ${S.pace?'<div class="bar"><i data-pace style="width:100%;transition:width 10s linear"></i></div>':""}
+        <div class="ro" data-help hidden>🛟 Rettungsanker: <b>A ver…</b> · <b>Pues…</b> · <b>La verdad es que…</b></div>
+      </div>
+      <div class="seg">${[["tiles","🧩 Bausteine"],["type","⌨️ Tippen"],["voice","🎙️ Laut"]].map(([k,l])=>`<button data-mode="${k}" class="${S.mode===k?"on":""}">${l}</button>`).join("")}</div>
+      <div data-input></div>
+      <div class="row"><button class="sm" data-a="anchor">🛟 Hilfe</button><span class="grow"></span><button class="sm" data-a="skip">Überspringen ⏭</button></div>`);
+    const inp=box.querySelector("[data-input]");
+    let getAnswer=()=>"";
+    if(S.mode==="tiles"){
+      const words=mix([...o.model.split(" "),...(o.extra||"").split(" ").filter(Boolean)]).map((w,i)=>({w,i}));
+      const picked=[];
+      h(inp,`<div class="drop chips" data-drop aria-label="Dein Satz"></div><div class="chips" data-pool></div><button class="pri big" data-check>Vergleichen</button>`);
+      const draw=()=>{
+        h(inp.querySelector("[data-drop]"),picked.map(p=>`<button data-un="${p.i}">${esc(p.w)}</button>`).join(""));
+        h(inp.querySelector("[data-pool]"),words.filter(w=>!picked.includes(w)).map(p=>`<button data-pk="${p.i}">${esc(p.w)}</button>`).join(""));
+        on("[data-pk]",b=>{picked.push(words.find(w=>w.i==b.dataset.pk));draw()},inp);
+        on("[data-un]",b=>{picked.splice(picked.findIndex(w=>w.i==b.dataset.un),1);draw()},inp);
+      };
+      draw();getAnswer=()=>picked.map(p=>p.w).join(" ");
+    } else if(S.mode==="type"){
+      h(inp,`<input type="text" lang="es" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Escribe aquí…" aria-label="Deine Antwort">
+        <div class="chips">${["á","é","í","ó","ú","ñ","¿","¡"].map(c=>`<button data-ch="${c}">${c}</button>`).join("")}</div>
+        <button class="pri big" data-check>Vergleichen</button>`);
+      const f=inp.querySelector("input");
+      on("[data-ch]",b=>{const p=f.selectionStart??f.value.length;f.setRangeText(b.dataset.ch,p,f.selectionEnd??p,"end");f.focus()},inp);
+      f.addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+      getAnswer=()=>f.value;
+    } else {
+      h(inp,`<div class="card mut">Sag deine Antwort jetzt <b>laut</b> – ganz ohne Perfektion. Danach vergleichen.</div><button class="pri big" data-check>Ich hab's gesagt ✓</button>`);
+    }
+    const check=()=>{
+      const a=getAnswer().trim();
+      if(S.mode!=="voice"&&!a){toast("Erst antworten – oder Überspringen.");return}
+      clearTimeout(paceTimer);
+      const exact=a&&[o.model,o.natural].some(m=>norm(m)===norm(a));
+      const near=a&&!exact&&[o.model,o.natural].some(m=>bare(m)===bare(a));
+      const msg=exact?"✅ Perfekt!":near?"✅ Richtig – achte nur auf die Akzente.":S.mode==="voice"?"Vergleiche ehrlich:":"Vergleiche – andere Formulierungen können auch richtig sein:";
+      h(inp,`<div class="fb ${exact||near?"ok":"info"}"><b>${msg}</b>
+        ${a?`<p class="mut">Du: ${esc(a)}</p>`:""}
+        <p><span class="mut">Musterantwort</span><br><b>${esc(o.model)}</b></p>
+        <div class="row">${sayBtn(o.model)}${shadowBtn(o.model)}</div>
+        <p><span class="mut">Natürlicher</span><br><b>${esc(o.natural)}</b></p>
+        <div class="row">${sayBtn(o.natural)}${shadowBtn(o.natural)}</div></div>
+        <p class="mut">Wie lief's?</p>
+        <div class="row"><button class="grow" data-r="0">😵 Blockiert</button><button class="grow" data-r="1">🙂 Fast</button><button class="grow pri" data-r="2">😎 Saß</button></div>`);
+      box.querySelectorAll("[data-a=anchor],[data-a=skip]").forEach(b=>b.hidden=true);
+      on("[data-r]",b=>{const r=+b.dataset.r;
+        if(r===0){markWeak(o.id,o.label);if(a)logError("Antwort",o.prompt,a,o.model)}
+        if(r===1&&a&&!exact&&!near)logError("Antwort (fast)",o.prompt,a,o.model);
+        if(r===2)markWeak(o.id,o.label,-1);
+        done(o.topic,[5,8,12][r]);buzz(20);after(r)},inp);
+    };
+    on("[data-check]",check,inp);
+    on("[data-mode]",b=>{S.mode=b.dataset.mode;save();render()},box);
+    on("[data-a]",b=>{const a=b.dataset.a;
+      if(a==="hide"){S.hide=!S.hide;save();render()}
+      if(a==="de")box.querySelector("[data-de]").hidden=false;
+      if(a==="anchor")box.querySelector("[data-help]").hidden=false;
+      if(a==="skip"){clearTimeout(paceTimer);markSkip(o.id,o.label);after(null)}},box);
+    clearTimeout(paceTimer);
+    if(S.pace){setTimeout(()=>{const p=box.querySelector("[data-pace]");if(p)p.style.width="0%"},50);
+      paceTimer=setTimeout(()=>{const x=box.querySelector("[data-help]");if(x)x.hidden=false},10000)}
+  };
+  render();speak(o.say||o.prompt);
+}
+const quickObj=q=>({id:q[0],topic:q[1],prompt:q[2],de:q[3],task:q[4],model:q[5],natural:q[6],extra:q[7],label:`${q[2]} → ${q[5]}`});
+const miniObj=m=>({id:m[0],topic:TENSES[m[1]].n,prompt:m[2],de:m[3],task:m[4],model:m[5],natural:m[6],extra:"",label:`${m[2]} (${TENSES[m[1]].n})`});
+
+/* ================= ÜBUNGEN ================= */
+function drillStep(box,d,after){
+  const [id,tk,sent,verb,sol,de,why]=d, T=TENSES[tk];
+  h(box,`<div class="card"><span class="tag">${T.n}</span>
+    <p class="es">${esc(sent)}</p><p class="mut">${esc(verb)} · ${esc(de)}</p>
+    <input type="text" lang="es" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Verbform" placeholder="Verbform…">
+    <div class="chips">${["á","é","í","ó","ú"].map(c=>`<button data-ch="${c}">${c}</button>`).join("")}</div>
+    <details><summary>💡 Regel</summary><p>${T.h}</p><div class="ro">🇷🇴 ${T.ro}</div></details></div>
+    <div data-res><button class="pri big" data-check>Prüfen</button><button class="sm" data-skip style="margin-top:8px">Weiß ich nicht ⏭</button></div>`);
+  const f=box.querySelector("input");
+  on("[data-ch]",b=>{const p=f.selectionStart??f.value.length;f.setRangeText(b.dataset.ch,p,f.selectionEnd??p,"end");f.focus()},box);
+  let answered=false;
+  const finish=(typed,skipped)=>{
+    if(answered)return;answered=true;
+    const exact=!skipped&&sol.some(s=>norm(s)===norm(typed));
+    const near=!skipped&&!exact&&sol.some(s=>bare(s)===bare(typed));
+    const st=S.tense[tk]||(S.tense[tk]={ok:0,bad:0});
+    // Akzente unterscheiden Zeit und Person (hablo / habló), deshalb zählt nur die exakte Form
+    if(exact){st.ok++;markWeak(id,"",-1)}else{st.bad++;markWeak(id,`${verb} → ${sol[0]} (${T.n})`);if(skipped)markSkip(id,`${T.n}: ${verb}`);else logError(T.n,sent,typed,sol[0])}
+    const full=sent.replace("___",sol[0]);
+    h(box.querySelector("[data-res]"),`<div class="fb ${exact?"ok":"bad"}"><b>${exact?"✅ ¡Muy bien!":near?"Fast! Der Akzent ändert hier die Bedeutung:":"Richtig ist:"}</b>
+      <p class="es">${esc(full)}</p><p class="mut">${esc(why)}</p><div class="row">${sayBtn(full)}${shadowBtn(full)}</div></div>
+      <button class="pri big" data-next>Weiter</button>`);
+    f.disabled=true;done(T.n,exact?10:3);buzz(exact?30:[60,40,60]);
+    on("[data-next]",()=>after(),box);
+  };
+  const go=()=>{if(!f.value.trim()){toast("Tipp eine Form ein.");return}finish(f.value,false)};
+  on("[data-check]",go,box);on("[data-skip]",()=>finish("",true),box);
+  f.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+}
+
+function cardStep(box,c,after){
+  const st=S.srs[c.id], isNew=!st, isVF=c.deck==="Verbformen";
+  // Neue Karten: ES zeigen (kennenlernen). Bekannte Karten: DE → ES aktiv abrufen.
+  const front=isVF?c.es:isNew?c.es:c.de;
+  h(box,`<div class="card"><span class="tag">${esc(c.deck)}${isNew?" · neu":""}</span>
+    <p class="es">${esc(front)}</p>
+    ${isNew&&!isVF?sayBtn(c.es,"🔊 Anhören"):""}
+    <p class="mut">${isVF?"Welche Form?":isNew?"Was heißt das?":"Wie heißt das auf Spanisch? Sag es laut oder tippe."}</p>
+    ${!isNew?'<input type="text" lang="es" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="optional tippen…" aria-label="Deine Antwort">':""}</div>
+    <div data-res><button class="pri big" data-flip>Antwort zeigen</button></div>`);
+  const flip=()=>{
+    const typed=box.querySelector("input")?.value.trim()||"";
+    let note="";
+    if(typed&&isVF)note=bare(typed)===bare(c.de.split(" (")[0])?"✅ Richtig!":`Du: ${typed}`;
+    if(typed&&!isVF){
+      const variants=x=>[x,...x.split(" / ")].flatMap(v=>[v,v.replace(/^(el|la|los|las) /,""),v.replace(/\s*\(.*\)/,"")]).map(bare);
+      if(variants(c.es).includes(bare(typed)))note="✅ Richtig!";
+      else{const other=allCards().find(x=>x.id!==c.id&&variants(x.es).includes(bare(typed)));
+        note=other?`Verwechselt: »${typed}« heißt »${other.de}«.`:`Du: ${typed}`;
+        if(other){S.confusions.unshift(`${c.es} ↔ ${other.es}`);S.confusions=[...new Set(S.confusions)].slice(0,10)}
+        logError("Vokabel",c.de,typed,c.es)}
+    }
+    const days=g=>{const s=nextState(st,g);return g===0?"gleich":s.iv+" T"};
+    h(box.querySelector("[data-res]"),`<div class="fb info">${note?`<b>${esc(note)}</b>`:""}
+      <p class="es">${esc(isVF?c.de:c.es)}</p>${isVF?"":`<p>${esc(c.de)}</p>`}
+      ${c.ex?`<p><i>${esc(c.ex)}</i><br><span class="mut">${esc(c.exde)}</span></p>`:""}
+      <div class="row">${sayBtn(isVF?c.de:c.es,"🔊 Wort")}${c.ex?sayBtn(c.ex,"🔊 Satz")+shadowBtn(c.ex):""}</div>
+      ${c.ro?`<div class="ro">${c.ff?"⚠️ Falscher Freund · ":""}🇷🇴 ${esc(c.ro)}</div>`:""}</div>
+      <div class="grid4">${["Nochmal","Schwer","Gut","Einfach"].map((l,g)=>`<button data-g="${g}">${l}<small>${days(g)}</small></button>`).join("")}</div>`);
+    speak(isVF?c.ex||c.de:c.es);
+    on("[data-g]",b=>{const g=+b.dataset.g;
+      if(isNew)today().new++;
+      S.srs[c.id]={...nextState(st,g),t:Date.now()};
+      if(g===0)markWeak(c.id,`${c.es} = ${c.de}`);if(g>=2)markWeak(c.id,"",-1);
+      done("Vokabeln: "+c.deck,g?6:2);after(g)},box);
+  };
+  on("[data-flip]",flip,box);
+  box.querySelector("input")?.addEventListener("keydown",e=>{if(e.key==="Enter")flip()});
+  if(isNew&&!isVF)speak(c.es);
+}
+
+function starterStep(box,s,after){
+  const [id,p,de,when,ex,exde,ro]=s;
+  h(box,`<div class="card"><span class="tag">🛟 Rettungsanker</span><p class="es">${esc(p)}</p><p>${esc(de)} <span class="mut">– ${esc(when)}</span></p>
+    <p><i>${esc(ex)}</i><br><span class="mut">${esc(exde)}</span></p><div class="row">${sayBtn(ex)}${shadowBtn(ex)}</div><div class="ro">🇷🇴 ${esc(ro)}</div></div>
+    <p class="mut">Jetzt bau laut einen <b>eigenen</b> Satz, der mit »${esc(p)}« beginnt.</p>
+    <button class="pri big" data-ok>Eigenen Satz gesagt ✓</button><button class="sm" data-skip style="margin-top:8px">Überspringen ⏭</button>`);
+  on("[data-ok]",()=>{done("Satzstarter",6);after()},box);
+  on("[data-skip]",()=>{markSkip(id,p);after()},box);
+}
+
+/* ================= LAUF (Folge von Übungen) ================= */
+function run(title,steps,back){
+  let i=0,xp0=S.xp,n=steps.length;
+  const next=()=>{
+    clearTimeout(paceTimer);window.speechSynthesis?.cancel();scrollTo(0,0);
+    if(i>=steps.length){
+      h(view,`<div class="card" style="text-align:center"><p style="font-size:56px;margin:0">🎉</p><h2>¡Muy bien!</h2>
+        <p>${esc(title)} geschafft · +${S.xp-xp0} XP</p><p class="mut">Heute ${Math.round(today().sec/60)} von ${S.goal} Minuten · Streak ${streak()} 🔥</p></div>
+        <button class="pri big" data-back>Fertig</button>`);
+      on("[data-back]",()=>go(back));confetti();buzz([30,60,30]);sync();return}
+    h(view,`<div class="row" style="margin-top:6px"><button class="sm" data-quit aria-label="Beenden">✕</button><div class="grow bar"><i style="width:${i/steps.length*100}%"></i></div><span class="mut">${i+1}/${steps.length}</span></div><div id="step"></div>`);
+    on("[data-quit]",()=>{window.speechSynthesis?.cancel();go(back)});
+    $("#step").className="slide";steps[i++]($("#step"),next,steps);
+  };
+  next();
+}
+/* Karte; bei »Nochmal« kommt sie am Ende der Runde wieder */
+const cardTask=c=>(box,next,steps)=>cardStep(box,c,g=>{if(g===0)steps.push(cardTask(c));next()});
+const drillTask=d=>(box,next)=>drillStep(box,d,next);
+const answerTask=o=>(box,next)=>answerWidget(box,o,next);
+const starterTask=s=>(box,next)=>starterStep(box,s,next);
+function dialogSteps(dg){
+  const history=[];
+  return dg.turns.map((t,k)=>(box,next)=>{
+    h(box,history.map(([a,b])=>`<div class="bubble">${esc(a)}</div><div class="bubble me">${esc(b)}</div>`).join("")+"<div></div>");
+    answerWidget(box.lastElementChild,{id:`${dg.id}.${k}`,topic:dg.t,prompt:t[0],de:t[1],task:t[2],model:t[3],natural:t[4],extra:t[5],label:`${dg.t}: ${t[2]} (${t[3]})`},r=>{
+      history.push([t[0],t[3]]);if(k===dg.turns.length-1&&r!==null){S.dlg[dg.id]=(S.dlg[dg.id]||0)+1;S.updated=Date.now();save()}next()});
+  });
+}
+const dialogRun=(dg,back)=>run(dg.t,dialogSteps(dg),back);
+
+/* Schwache und noch nie geübte Elemente zuerst */
+const prio=(list,key)=>mix(list).sort((a,b)=>(S.weak[key(b)]?.n||0)-(S.weak[key(a)]?.n||0));
+function startSession(){
+  const k=S.goal/10; // 1, 2, 3
+  const due=mix(dueCards()).slice(0,12*k);
+  const nw=newCards().slice(0,Math.max(0,newLimit()-today().new));
+  const cards=[...due,...nw].map(cardTask);
+  const ans=prio(QUICK,q=>q[0]).slice(0,4*k).map(q=>answerTask(quickObj(q)));
+  const wt=weakTense();
+  const focus=wt?mix(DRILLS.filter(d=>d[1]===wt)).slice(0,2*k):[];
+  const dr=[...focus,...prio(DRILLS,d=>d[0]).filter(d=>!focus.includes(d)).slice(0,5*k-focus.length)].map(drillTask);
+  const dg=nextDialog(), talk=dialogSteps(dg);
+  const mini=mix(MINI).slice(0,k).map(m=>answerTask(miniObj(m)));
+  const st=prio(STARTERS,s=>s[0]).slice(0,k).map(starterTask);
+  run("Deine Session",[...st,...cards,...ans,...dr,...mini,...talk],"home");
+}
+
+function practiceDeck(d,back){
+  let list=[...mix(dueCards(d)).slice(0,12),...newCards(d).slice(0,8)];
+  if(!list.length){list=mix(allCards().filter(c=>c.deck===d)).slice(0,8);toast("Nichts fällig – freies Üben.")}
+  run(d,list.map(cardTask),back);
+}
+
+/* ================= SEITEN ================= */
+const PAGES={
+home(){
+  const t=today(), min=Math.floor(t.sec/60), pct=Math.min(1,t.sec/(S.goal*60));
+  const due=dueCards().length, fresh_=newCards().slice(0,Math.max(0,newLimit()-t.new)), wt=weakTense(), dg=nextDialog();
+  const hr=new Date().getHours(), hello=hr<6?"¡Buenas noches!":hr<13?"¡Buenos días!":hr<20?"¡Buenas tardes!":"¡Buenas noches!";
+  const week=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-6+i);return{l:"SoMoDiMiDoFrSa".slice(d.getDay()*2,d.getDay()*2+2),ok:(S.days[dkey(d)]?.ex||0)>=STREAK_MIN,now:i===6}});
+  const units=ORDER.map(d=>{const all=allCards().filter(c=>c.deck===d);return{d,n:all.length,seen:all.filter(c=>S.srs[c.id]).length}}).filter(u=>u.n);
+  h(view,`
+    <div class="hero">
+      <div class="row"><div class="grow"><h2>${hello}</h2><p>${pct>=1?"Tagesziel geschafft. ¡Bravo!":"Heute ein bisschen sprechen?"}</p></div>
+        <div class="ring" style="--p:${pct*360}deg"><span><b>${min}</b>/${S.goal} min</span></div></div>
+      <div class="week">${week.map(w=>`<i class="${w.ok?"ok":""} ${w.now?"now":""}">${w.ok?"🔥":""}<small>${w.l}</small></i>`).join("")}</div>
+      <button class="big cta" data-start>▶ Session starten</button>
+    </div>
+    <div class="stats"><div><b>${streak()} 🔥</b><span class="mut">Streak</span></div><div><b>${S.xp}</b><span class="mut">XP · Level ${1+Math.floor(S.xp/250)}</span></div><div><b>${due}</b><span class="mut">fällig</span></div></div>
+    <div class="seg">${[10,20,30].map(g=>`<button data-goal="${g}" class="${S.goal===g?"on":""}">${g} Min.</button>`).join("")}</div>
+    <div class="card"><h3>✨ Heute für dich</h3>
+      ${fresh_.length?`<p class="mut">Die nützlichsten neuen Wörter:</p><div class="chips">${fresh_.slice(0,6).map(c=>`<button class="sm" data-say="${esc(c.es)}">${esc(c.es)}</button>`).join("")}</div>`:'<p class="mut">Neue Karten für heute geschafft.</p>'}
+      ${wt?`<button class="tip" data-tense="${wt}">⏳ Deine wackligste Zeitform: <b>${TENSES[wt].n}</b> ›</button>`:""}
+      <button class="tip" data-dlg>💬 Dialog: <b>${esc(dg.t)}</b> ›</button></div>
+    <div class="grid2">
+      <button data-go="review">🔁 Wiederholen (${due})</button>
+      <button data-go="starters">🛟 Satzstarter</button>
+      <button data-go="weak">🎯 Schwächen üben</button>
+      <button data-pace>⏱️ Tempo: ${S.pace?"an":"aus"}</button>
+    </div>
+    <h2>Dein Lernpfad</h2>
+    <div class="path">${units.map((u,i)=>`<button class="node ${u.seen===u.n?"full":u.seen?"begun":""}" data-unit="${u.d}" style="--x:${[0,56,80,56,0,-56,-80,-56][i%8]}px;--p:${u.seen/u.n*360}deg"><span>${ICON[u.d]||"📘"}</span><em>${u.d}<small>${u.seen}/${u.n}</small></em></button>`).join("")}</div>
+    ${storageOK?"":'<div class="fb bad">Dieser Browser speichert gerade nichts (privater Modus?). Sichere deinen Stand unter »Coach«.</div>'}`);
+  on("[data-goal]",b=>{S.goal=+b.dataset.goal;save();PAGES.home()});
+  on("[data-start]",startSession);
+  on("[data-pace]",()=>{S.pace=!S.pace;save();PAGES.home()});
+  on("[data-dlg]",()=>dialogRun(dg,"home"));
+  on("[data-tense]",b=>run(TENSES[b.dataset.tense].n,mix(DRILLS.filter(d=>d[1]===b.dataset.tense)).slice(0,8).map(drillTask),"home"));
+  on("[data-unit]",b=>practiceDeck(b.dataset.unit,"home"));
+  on("[data-go]",b=>{const g=b.dataset.go;
+    if(g==="starters")return PAGES.starters();
+    if(g==="review"){const d=mix(dueCards()).slice(0,30);return d.length?run("Wiederholung",d.map(cardTask),"home"):toast("Nichts fällig – starte eine Session.")}
+    const ids=Object.keys(S.weak);
+    const turns=DIALOGS.flatMap(d=>d.turns.map((t,k)=>({id:d.id+"."+k,topic:d.t,prompt:t[0],de:t[1],task:t[2],model:t[3],natural:t[4],extra:t[5],label:d.t+": "+t[2]+" ("+t[3]+")"})));
+    const steps=[...allCards().filter(c=>ids.includes(c.id)).map(cardTask),
+      ...DRILLS.filter(d=>ids.includes(d[0])).map(drillTask),
+      ...QUICK.filter(q=>ids.includes(q[0])).map(q=>answerTask(quickObj(q))),
+      ...turns.filter(o=>ids.includes(o.id)).map(answerTask),
+      ...MINI.filter(m=>ids.includes(m[0])).map(m=>answerTask(miniObj(m)))];
+    steps.length?run("Schwächen",mix(steps).slice(0,15),"home"):toast("Noch keine Schwächen gespeichert. 💪")});
+},
+lab(){
+  const topics=[...new Set(QUICK.map(q=>q[1]))];
+  h(view,`<h2>Antwort-Labor</h2><p class="mut">Hören, sofort reagieren, vergleichen. Fehler sind erwünscht.</p>
+    <button class="pri big" data-quick>⚡ Schnellfeuer (6 Fragen)</button>
+    <h2>Mini-Dialoge</h2><div class="list">${DIALOGS.map((d,i)=>`<button data-d="${i}">${d.t} <span class="mut">· ${d.turns.length} Antworten${S.dlg[d.id]?" · ✅ "+S.dlg[d.id]+"×":""}</span></button>`).join("")}</div>
+    <h2>Nach Thema</h2><div class="chips">${topics.map(t=>`<button data-t="${t}">${t}</button>`).join("")}</div>
+    <button class="big" data-st>🛟 Satzstarter &amp; Rettungsanker</button>`);
+  on("[data-quick]",()=>run("Schnellfeuer",prio(QUICK,q=>q[0]).slice(0,6).map(q=>answerTask(quickObj(q))),"lab"));
+  on("[data-d]",b=>dialogRun(DIALOGS[b.dataset.d],"lab"));
+  on("[data-t]",b=>run(b.dataset.t,mix(QUICK.filter(q=>q[1]===b.dataset.t)).map(q=>answerTask(quickObj(q))),"lab"));
+  on("[data-st]",()=>PAGES.starters());
+},
+starters(){
+  scrollTo(0,0);
+  h(view,`<h2>Satzstarter &amp; Rettungsanker</h2><p class="mut">Lieber »A ver…« sagen als schweigen.</p>
+    <button class="pri big" data-train>🎙️ Training: 5 Starter laut benutzen</button>
+    ${STARTERS.map(([id,p,de,when,ex,exde,ro])=>`<div class="card"><p class="es" style="margin:0">${esc(p)}</p><p style="margin:4px 0">${esc(de)} <span class="mut">– ${esc(when)}</span></p>
+      <p><i>${esc(ex)}</i><br><span class="mut">${esc(exde)}</span></p><div class="row">${sayBtn(p,"🔊 Phrase")}${sayBtn(ex,"🔊 Satz")}${shadowBtn(ex)}</div><div class="ro">🇷🇴 ${esc(ro)}</div></div>`).join("")}`);
+  on("[data-train]",()=>run("Satzstarter",prio(STARTERS,s=>s[0]).slice(0,5).map(starterTask),"home"));
+},
+cards(){
+  const decks=ORDER.filter(d=>allCards().some(c=>c.deck===d));
+  h(view,`<h2>Vokabeln &amp; Phrasen</h2><p class="mut">Jede Karte kommt wieder, kurz bevor du sie vergisst.</p>
+    <div class="list">${decks.map(d=>{const all=allCards().filter(c=>c.deck===d),seen=all.filter(c=>S.srs[c.id]).length;
+      return `<button data-deck="${d}">${ICON[d]} <b>${d}</b> <span class="mut">· ${dueCards(d).length} fällig · ${seen}/${all.length} begonnen</span><div class="bar" style="margin-top:6px"><i style="width:${seen/all.length*100}%"></i></div></button>`}).join("")}</div>
+    <div class="card"><h3>➕ Eigene Karten</h3><p class="mut">Eine pro Zeile: <b>Spanisch | Deutsch | Beispielsatz</b> (z.&nbsp;B. aus dem Voice-Coaching).</p>
+      <textarea id="own" rows="3" aria-label="Eigene Karten" placeholder="echar de menos | vermissen | Te echo de menos."></textarea><button class="big" data-add>Hinzufügen</button></div>`);
+  on("[data-deck]",b=>practiceDeck(b.dataset.deck,"cards"));
+  on("[data-add]",()=>{let n=0;
+    $("#own").value.split("\n").forEach(line=>{const [es,de,ex]=line.split("|").map(x=>x?.trim());
+      if(es&&de&&!allCards().some(c=>norm(c.es)===norm(es))){S.custom.push({id:"own"+Date.now().toString(36)+n,es,de,ex});n++}});
+    S.updated=Date.now();save();toast(n?`${n} Karte(n) hinzugefügt.`:"Nichts Neues erkannt (Format: Spanisch | Deutsch).");if(n)PAGES.cards()});
+},
+verbs(){
+  const acc=k=>{const s=S.tense[k];return s&&s.ok+s.bad?Math.round(s.ok/(s.ok+s.bad)*100)+" % richtig":"noch nicht geübt"};
+  h(view,`<h2>Zeitformen-Trainer</h2><button class="pri big" data-mix>🔀 Gemischt (8 Lücken)</button>
+    <button class="big" data-mini>💬 Mini-Antworten in Zeitformen</button>
+    <div class="list">${Object.entries(TENSES).map(([k,t])=>`<button data-k="${k}"><b>${t.n}</b> <span class="mut">· ${acc(k)}</span></button>`).join("")}
+      <button data-vs><b>Indefinido vs. Imperfecto</b> <span class="mut">· gemischt</span></button></div>
+    <h2>Spickzettel</h2>${Object.values(TENSES).map(t=>`<div class="card"><details><summary>${t.n}</summary><p>${t.h}</p><div class="ro">🇷🇴 ${t.ro}</div></details></div>`).join("")}`);
+  const start=(title,list)=>run(title,list.map(drillTask),"verbs");
+  on("[data-mix]",()=>start("Zeitformen gemischt",prio(DRILLS,d=>d[0]).slice(0,8)));
+  on("[data-k]",b=>start(TENSES[b.dataset.k].n,mix(DRILLS.filter(d=>d[1]===b.dataset.k))));
+  on("[data-vs]",()=>start("Indefinido vs. Imperfecto",mix(DRILLS.filter(d=>d[1]==="indef"||d[1]==="impf"))));
+  on("[data-mini]",()=>run("Mini-Antworten",mix(MINI).map(m=>answerTask(miniObj(m))),"verbs"));
+},
+coach(){
+  h(view,`<h2>Coach &amp; Backup</h2>
+    <div class="card"><h3>🎓 Für das Voice-Coaching</h3><p class="mut">Kopiert deinen Stand samt Start-Befehl. In den Chat/Voice-Mode einfügen.</p>
+      <button class="pri big" data-report>📋 Fortschritt für Coach kopieren</button>
+      <details style="margin-top:10px"><summary>Report ansehen</summary><textarea id="rep" rows="14" readonly aria-label="Coach-Report" style="font-size:13px">${esc(report())}</textarea></details></div>
+    <div data-syncbox></div>
+    <div class="card"><h3>💾 Backup</h3><p class="mut">Dein Fortschritt liegt nur in diesem Browser. Sichere ihn regelmäßig, vor allem vor App-Updates.</p>
+      <div class="grid2"><button data-exp>⬇️ Als Datei</button><button data-copy>📄 Als Text kopieren</button></div>
+      <p class="mut">Importieren (ersetzt den aktuellen Stand):</p>
+      <input type="file" id="file" accept=".json,application/json,text/plain" aria-label="Backup-Datei" style="font-size:14px">
+      <textarea id="paste" rows="2" aria-label="Backup-Text" placeholder="…oder Backup-Text hier einfügen" style="margin-top:8px;font-size:13px"></textarea>
+      <button class="big" data-imp>⬆️ Importieren</button><div id="confirm"></div></div>`);
+  syncCard();
+  on("[data-report]",()=>copy(report(),"Report kopiert – jetzt im Chat einfügen."));
+  on("[data-copy]",()=>copy(backup(),"Backup-Text kopiert."));
+  on("[data-exp]",async()=>{const name=`spanisch-backup-${dkey()}.json`,data=backup();
+    try{
+      if(window.claude?.use){const d=await window.claude.use("downloads");if(d){await d.save({filename:name,data});return}}
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.append(a);a.click();a.remove();
+      toast("Download gestartet. Falls nichts passiert: »Als Text kopieren«.")
+    }catch(e){toast("Download nicht möglich – nutze »Als Text kopieren«.")}});
+  const ask=text=>{
+    let d;try{d=JSON.parse(text);if(d.app!=="spanisch-coach"||typeof d.state?.srs!=="object")throw 0}catch(e){toast("Das ist kein gültiges Spanisch-Coach-Backup.");return}
+    h($("#confirm"),`<div class="fb bad"><b>Aktuellen Stand durch das Backup vom ${esc(d.date)} ersetzen?</b><div class="row" style="margin-top:8px"><button class="grow" data-no>Abbrechen</button><button class="grow pri" data-yes>Ersetzen</button></div></div>`);
+    on("[data-no]",()=>h($("#confirm"),""));
+    on("[data-yes]",()=>{S=Object.assign(fresh(),d.state);S.updated=Date.now();save();applyTheme();toast("Backup geladen.");PAGES.coach()});
+  };
+  on("[data-imp]",async()=>{const f=$("#file").files[0];ask(f?await f.text():$("#paste").value)});
+}
+};
+
+function backup(){return JSON.stringify({app:"spanisch-coach",date:dkey(),state:S})}
+async function copy(text,msg){
+  try{await navigator.clipboard.writeText(text);toast(msg);return}catch(e){}
+  const t=document.createElement("textarea");t.value=text;document.body.append(t);t.select();
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();
+  toast(ok?msg:"Kopieren blockiert – markiere den Text unter »Report ansehen«.");
+}
+function report(){
+  const week=[...Array(7)].map((_,i)=>S.days[dkey(Date.now()-i*DAY)]).filter(Boolean);
+  const total=Object.values(S.days).reduce((a,d)=>a+d.ex,0);
+  const top=(o,n=8)=>Object.values(o).filter(x=>x.label).sort((a,b)=>b.n-a.n).slice(0,n).map(x=>`- ${x.label} (${x.n}×)`).join("\n")||"- noch keine";
+  const tense=Object.entries(S.tense).map(([k,s])=>({n:TENSES[k].n,p:Math.round(s.ok/(s.ok+s.bad)*100),s})).sort((a,b)=>a.p-b.p)
+    .map(t=>`- ${t.n}: ${t.p} % richtig (${t.s.bad} Fehler bei ${t.s.ok+t.s.bad})`).join("\n")||"- noch nicht geübt";
+  const lapses=allCards().filter(c=>S.srs[c.id]?.lapses).sort((a,b)=>S.srs[b.id].lapses-S.srs[a.id].lapses).slice(0,6).map(c=>`${c.es} (${c.de})`).join("; ")||"keine";
+  const learned=allCards().filter(c=>S.srs[c.id]).sort((a,b)=>(S.srs[b.id].due-S.srs[b.id].iv*DAY)-(S.srs[a.id].due-S.srs[a.id].iv*DAY)).slice(0,15).map(c=>c.es).join("; ")||"noch keine";
+  return `=== SPANISCH-COACH REPORT (${dkey()}) ===
+Profil: A1, verstehe mehr als ich spreche, blockiere beim Antworten. Ziel: Castellano (Spanien, mit vosotros).
+
+STAND
+- Streak: ${streak()} Tage | XP: ${S.xp} | Übungen gesamt: ${total}
+- Letzte 7 Tage: ${week.reduce((a,d)=>a+d.ex,0)} Übungen, ${Math.round(week.reduce((a,d)=>a+d.sec,0)/60)} Minuten
+
+ZULETZT GEÜBT
+- Themen: ${S.recent.join("; ")||"noch keine"}
+- Vokabeln/Phrasen: ${learned}
+
+SCHWÄCHEN
+Zeitformen:
+${tense}
+Häufig wackelig:
+${top(S.weak)}
+Oft vergessen: ${lapses}
+Verwechselt: ${S.confusions.join("; ")||"nichts erfasst"}
+Übersprungen:
+${top(S.skips,6)}
+Letzte Fehler:
+${S.errors.slice(0,8).map(e=>`- [${e.type}] »${e.prompt}« → ich: »${e.typed}« | richtig: »${e.right}«`).join("\n")||"- keine"}
+
+START-BEFEHL
+Du bist mein Spanisch-Sprechcoach. Starte jetzt ein mündliches Gespräch auf Spanisch (Niveau A1–A2, kurze Sätze, immer nur EINE Frage). Frage gezielt meine Schwächen oben ab. Korrigiere mich nach jeder Antwort kurz auf Deutsch, lass mich den richtigen Satz wiederholen und mach dann weiter. Wenn ich stocke, gib mir einen Satzanfang statt der Lösung.
+=== ENDE ===`;
+}
+
+/* ================= SYNC (privater Gist im eigenen GitHub-Konto) =================
+   Der Token liegt getrennt vom Lernstand: nie im Backup, Report oder Gist. */
+const TKEY="spanischCoach.sync", GFILE="spanisch-coach-sync.json";
+let SY={};try{SY=JSON.parse(localStorage.getItem(TKEY))||{}}catch(e){}
+const saveSY=()=>{try{localStorage.setItem(TKEY,JSON.stringify(SY))}catch(e){}};
+/* Führt zwei Stände zusammen. Einstellungen bleiben pro Gerät. */
+function merge(a,b){
+  const newer=(b.updated||0)>(a.updated||0)?b:a, out={...a};
+  out.updated=Math.max(a.updated||0,b.updated||0);
+  out.xp=Math.max(a.xp||0,b.xp||0);
+  out.srs={...a.srs};
+  for(const [k,v] of Object.entries(b.srs||{}))if(!out.srs[k]||(v.t||0)>(out.srs[k].t||0))out.srs[k]=v;
+  out.days={...a.days};
+  for(const [k,v] of Object.entries(b.days||{})){const o=out.days[k]||{};
+    out.days[k]={ex:Math.max(o.ex||0,v.ex||0),sec:Math.max(o.sec||0,v.sec||0),new:Math.max(o.new||0,v.new||0)}}
+  out.dlg={...a.dlg};for(const [k,v] of Object.entries(b.dlg||{}))out.dlg[k]=Math.max(out.dlg[k]||0,v);
+  out.tense={...a.tense};
+  for(const [k,v] of Object.entries(b.tense||{})){const o=out.tense[k];if(!o||v.ok+v.bad>o.ok+o.bad)out.tense[k]=v}
+  const own=new Map([...(a.custom||[]),...(b.custom||[])].map(c=>[norm(c.es),c]));out.custom=[...own.values()];
+  for(const k of ["weak","skips","confusions","errors","recent"])out[k]=newer[k]||out[k];
+  return out;
+}
+async function gh(path,opt={}){
+  const r=await fetch("https://api.github.com"+path,{...opt,cache:"no-store",headers:{Authorization:"Bearer "+SY.token,Accept:"application/vnd.github+json"}});
+  if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}
+  return r.json();
+}
+let syncing=false;
+async function sync(loud){
+  if(!SY.token||syncing)return;
+  syncing=true;
+  try{
+    if(!SY.gist){const found=(await gh("/gists?per_page=100")).find(g=>g.files[GFILE]);if(found)SY.gist=found.id}
+    if(SY.gist){
+      const f=(await gh("/gists/"+SY.gist)).files[GFILE];
+      const text=f.truncated?await (await fetch(f.raw_url,{cache:"no-store"})).text():f.content;
+      S=merge(S,Object.assign(fresh(),JSON.parse(text)));save();
+    }
+    const body={files:{[GFILE]:{content:JSON.stringify(S)}}};
+    if(SY.gist)await gh("/gists/"+SY.gist,{method:"PATCH",body:JSON.stringify(body)});
+    else SY.gist=(await gh("/gists",{method:"POST",body:JSON.stringify({...body,public:false,description:"Spanisch-Coach Lernstand"})})).id;
+    SY.last=Date.now();SY.error="";
+    if(loud)toast("✅ Synchronisiert.");
+  }catch(e){
+    if(e.status===404)SY.gist="";
+    SY.error=e.status===401?"Token ungültig oder abgelaufen.":e.status===403||e.status===404?"Zugriff verweigert – hat der Token die Berechtigung »Gists«?":"Keine Verbindung – wird später nachgeholt.";
+    if(loud)toast(SY.error);
+  }
+  saveSY();syncing=false;
+  if(!$("#step")&&$("#nav button.on")?.dataset.tab==="home"&&$("[data-start]"))PAGES.home();
+  if($("[data-syncbox]"))syncCard();
+}
+function syncCard(){
+  const box=$("[data-syncbox]");if(!box)return;
+  if(window.claude){h(box,"");return} // auf der Claude-Seite sind Aufrufe zu GitHub gesperrt
+  h(box,`<div class="card"><h3>🔄 Synchronisation</h3>`+(SY.token?
+    `<p class="mut">Verbunden. ${SY.last?"Zuletzt: "+new Date(SY.last).toLocaleString("de-DE"):"Noch nicht synchronisiert."}</p>
+     ${SY.error?`<div class="fb bad">${esc(SY.error)}</div>`:""}
+     <div class="grid2"><button data-now>Jetzt abgleichen</button><button data-off>Trennen</button></div>`:
+    `<p class="mut">Gleicher Lernstand auf Handy und PC. Füge auf jedem Gerät deinen GitHub-Token ein (nur Berechtigung »Gists«).</p>
+     <p><a href="https://github.com/settings/personal-access-tokens/new?name=Spanisch-Coach&description=Lernstand-Sync&gists=write" target="_blank" rel="noopener">🔑 Token auf GitHub erstellen ›</a></p>
+     <input type="password" id="token" autocomplete="off" aria-label="GitHub-Token" placeholder="github_pat_…">
+     <button class="big" data-on>Verbinden</button>`)+"</div>");
+  on("[data-on]",()=>{const v=box.querySelector("#token").value.trim();if(!v){toast("Bitte Token einfügen.");return}SY={token:v};saveSY();syncCard();sync(true)},box);
+  on("[data-now]",()=>sync(true),box);
+  on("[data-off]",()=>{SY={};saveSY();syncCard();toast("Getrennt. Dein Lernstand bleibt auf diesem Gerät.")},box);
+}
+
+/* ================= RAHMEN ================= */
+function go(tab){
+  clearTimeout(paceTimer);window.speechSynthesis?.cancel();
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  scrollTo(0,0);PAGES[tab]();
+}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme;
+  $("#rateBtn").textContent=S.rate==="slow"?"🐢 Langsam":"🐇 Normal"}
+$("#rateBtn").onclick=()=>{S.rate=S.rate==="slow"?"normal":"slow";save();applyTheme();speak(S.rate==="slow"?"Hablo despacio y claro.":"Ahora hablo a ritmo normal.")};
+$("#themeBtn").onclick=()=>{const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;S.theme=dark?"light":"dark";save();applyTheme()};
+applyTheme();go("home");sync();
+document.addEventListener("visibilitychange",()=>sync());
+addEventListener("online",()=>sync());
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!window.claude)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
