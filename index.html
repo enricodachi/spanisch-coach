@@ -986,7 +986,7 @@ verbs(){
 },
 coach(){
   h(view,`<h2>Coach &amp; Backup</h2>
-    <div class="card"><h3>🎓 Für das Voice-Coaching</h3><p class="mut">Kopiert deinen Stand samt Start-Befehl. In den Chat/Voice-Mode einfügen.</p>
+    <div class="card"><h3>🎓 Für das Voice-Coaching</h3><p class="mut">Kopiert den Coach-Prompt samt deinem Stand. Einfach in einen neuen Chat einfügen, absenden und in den Voice-Mode wechseln.</p>
       <button class="pri big" data-report>📋 Fortschritt für Coach kopieren</button>
       <details style="margin-top:10px"><summary>Report ansehen</summary><textarea id="rep" rows="14" readonly aria-label="Coach-Report" style="font-size:13px">${esc(report())}</textarea></details></div>
     <div data-syncbox></div>
@@ -1022,6 +1022,24 @@ async function copy(text,msg){
   let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();
   toast(ok?msg:"Kopieren blockiert – markiere den Text unter »Report ansehen«.");
 }
+const COACH_PROMPT=`Du bist mein Spanisch-Sprechcoach. Unter diesem Text steht mein Report aus meiner Lern-App.
+
+Ich bin A1, verstehe mehr als ich sprechen kann und blockiere beim Antworten. Sprich europäisches Spanisch (Castellano, mit vosotros). Erkläre auf Deutsch.
+
+VOR DEM START: Nenne mir in höchstens drei Sätzen meine zwei größten Schwächen laut Report und was wir heute damit machen. Falls der Report noch leer ist, beginne einfach leicht.
+
+GESPRÄCH:
+1. Sprich Spanisch, langsam, kurze Sätze, immer nur EINE Frage. Dann warte.
+2. Spiele Alltagsszenen (Familie, Bar, Verabredung, Telefonat) so, dass ich genau meine schwachen Zeitformen und Wörter benutzen muss.
+3. Nach jeder Antwort: kurz korrigieren (nur der wichtigste Fehler), richtigen Satz vorsagen, mich nachsprechen lassen. War alles richtig, sag eine natürlichere Variante.
+4. Wenn ich stocke, warte kurz und gib mir dann nur einen Satzanfang (A ver…, Pues…, La verdad es que…), nicht die Lösung. Wenn ich ein Wort auf Deutsch sage, gib mir das spanische und lass mich den ganzen Satz sagen.
+5. Nutze Rumänisch als Eselsbrücke, wenn es hilft, und warne vor falschen Freunden.
+6. Frage jeden Fehler nach etwa fünf Runden in neuem Zusammenhang noch einmal ab.
+
+ENDE: Wenn ich »Fin« sage, gib mir schriftlich:
+- 2 Dinge, die gut liefen
+- 3 Punkte zum Üben
+- 5 bis 10 neue Karten in einem Codeblock, eine pro Zeile im Format: Spanisch | Deutsch | Beispielsatz`;
 function report(){
   const week=[...Array(7)].map((_,i)=>S.days[dkey(Date.now()-i*DAY)]).filter(Boolean);
   const total=Object.values(S.days).reduce((a,d)=>a+d.ex,0);
@@ -1030,7 +1048,9 @@ function report(){
     .map(t=>`- ${t.n}: ${t.p} % richtig (${t.s.bad} Fehler bei ${t.s.ok+t.s.bad})`).join("\n")||"- noch nicht geübt";
   const lapses=allCards().filter(c=>S.srs[c.id]?.lapses).sort((a,b)=>S.srs[b.id].lapses-S.srs[a.id].lapses).slice(0,6).map(c=>`${c.es} (${c.de})`).join("; ")||"keine";
   const learned=allCards().filter(c=>S.srs[c.id]).sort((a,b)=>(S.srs[b.id].due-S.srs[b.id].iv*DAY)-(S.srs[a.id].due-S.srs[a.id].iv*DAY)).slice(0,15).map(c=>c.es).join("; ")||"noch keine";
-  return `=== SPANISCH-COACH REPORT (${dkey()}) ===
+  return `${COACH_PROMPT}
+
+=== SPANISCH-COACH REPORT (${dkey()}) ===
 Profil: A1, verstehe mehr als ich spreche, blockiere beim Antworten. Ziel: Castellano (Spanien, mit vosotros).
 
 STAND
@@ -1053,8 +1073,6 @@ ${top(S.skips,6)}
 Letzte Fehler:
 ${S.errors.slice(0,8).map(e=>`- [${e.type}] »${e.prompt}« → ich: »${e.typed}« | richtig: »${e.right}«`).join("\n")||"- keine"}
 
-START-BEFEHL
-Du bist mein Spanisch-Sprechcoach. Starte jetzt ein mündliches Gespräch auf Spanisch (Niveau A1–A2, kurze Sätze, immer nur EINE Frage). Frage gezielt meine Schwächen oben ab. Korrigiere mich nach jeder Antwort kurz auf Deutsch, lass mich den richtigen Satz wiederholen und mach dann weiter. Wenn ich stocke, gib mir einen Satzanfang statt der Lösung.
 === ENDE ===`;
 }
 
