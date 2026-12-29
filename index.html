@@ -594,10 +594,13 @@ function streak(){let n=0;const d=new Date();d.setHours(12,0,0,0);
   if((S.days[dkey(d)]?.ex||0)<STREAK_MIN)d.setDate(d.getDate()-1);
   while((S.days[dkey(d)]?.ex||0)>=STREAK_MIN){n++;d.setDate(d.getDate()-1)}return n}
 
-/* Aktive Lernzeit: zählt nur, wenn die App sichtbar ist und zuletzt getippt wurde */
+/* Aktive Lernzeit: zählt nur innerhalb einer Übung, bei sichtbarer App und Eingabe in der letzten Minute */
 let lastTouch=Date.now();
 ["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>lastTouch=Date.now(),true));
-setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-lastTouch<60000){today().sec+=5;save()}},5000);
+function tick(){if(document.querySelector("#step")&&document.visibilityState==="visible"&&Date.now()-lastTouch<60000){today().sec+=5;save()}}
+setInterval(tick,5000);
+/* Früher mitgezählte Leerlaufzeit entfernen: ohne Übung keine Lernzeit */
+if(S.days[dkey()]&&!S.days[dkey()].ex&&S.days[dkey()].sec){S.days[dkey()].sec=0;save()}
 
 function done(topic,xp){const t=today();t.ex++;S.xp+=xp;S.updated=Date.now();
   S.recent=[topic,...S.recent.filter(x=>x!==topic)].slice(0,12);save();
